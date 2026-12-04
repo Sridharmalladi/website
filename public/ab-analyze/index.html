@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A deterministic A/B test analyzer for SRM, lift, guardrails, novelty, and launch decisions.">
+    <title>Experiment Verdict — A/B test analyzer</title>
+    <link rel="stylesheet" href="assets/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#analyzer">Skip to analyzer</a>
+    <header class="site-header">
+      <a class="brand" href="./">Experiment Verdict</a>
+      <nav aria-label="Project links">
+        <a href="https://github.com/Sridharmalladi/ab-analyze">Source</a>
+        <a href="https://sridharmalladi.online">Sridhar Malladi</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <p class="kicker">A decision review, not a p-value calculator</p>
+        <h1 id="page-title">Know whether the win is trustworthy.</h1>
+        <p class="intro">Upload randomized assignments and daily binary outcomes. The engine checks traffic allocation, effect size, guardrails, stopping, and novelty before it recommends a decision.</p>
+        <div class="separation" aria-label="System architecture">
+          <span><strong>Statistics</strong> Deterministic</span>
+          <span class="divider" aria-hidden="true"></span>
+          <span><strong>Explanation</strong> Rule-based in this public demo</span>
+        </div>
+      </section>
+
+      <section class="analyzer" id="analyzer" aria-labelledby="analyzer-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="analyzer-title">Review an experiment</h2>
+            <p>Try a planted scenario or upload your own CSV pair. Files stay in this browser.</p>
+          </div>
+          <button class="text-button" id="format-button" type="button" aria-expanded="false" aria-controls="format-help">CSV format</button>
+        </div>
+
+        <div class="format-help" id="format-help" hidden>
+          <p><strong>Assignments:</strong> <code>user_id,variant,assigned_at</code>, plus optional <code>segment</code>.</p>
+          <p><strong>Daily outcomes:</strong> <code>user_id,date,primary_event,guardrail_event</code>. Event values must be 0 or 1.</p>
+        </div>
+
+        <div class="input-ledger">
+          <div class="input-step">
+            <span class="step-number" aria-hidden="true">1</span>
+            <div>
+              <label for="scenario">Choose a test case</label>
+              <select id="scenario">
+                <option value="clean_winner">Clean true winner</option>
+                <option value="guardrail_regression">Primary win, guardrail harm</option>
+                <option value="novelty_decay">Novelty spike that decays</option>
+              </select>
+              <button id="load-scenario" type="button" class="secondary">Load planted scenario</button>
+            </div>
+          </div>
+          <div class="or" aria-hidden="true">or</div>
+          <div class="input-step">
+            <span class="step-number" aria-hidden="true">2</span>
+            <div class="uploads">
+              <label for="assignments-file">Assignments CSV</label>
+              <input id="assignments-file" type="file" accept=".csv,text/csv">
+              <label for="outcomes-file">Daily outcomes CSV</label>
+              <input id="outcomes-file" type="file" accept=".csv,text/csv">
+            </div>
+          </div>
+        </div>
+
+        <fieldset class="settings">
+          <legend>Decision settings</legend>
+          <label>Expected treatment share <input id="expected-share" type="number" min="0.01" max="0.99" step="0.01" value="0.50"></label>
+          <label>Minimum absolute lift <input id="minimum-lift" type="number" min="-0.5" max="0.5" step="0.005" value="0.01"></label>
+          <label>Guardrail margin <input id="guardrail-margin" type="number" min="0" max="0.5" step="0.005" value="0.03"></label>
+          <label>Planned sample size <input id="planned-sample" type="number" min="1" step="100" value="1000"></label>
+        </fieldset>
+
+        <div class="action-row">
+          <p id="file-status" role="status">No data loaded.</p>
+          <button id="analyze" type="button" class="primary" disabled>Analyze experiment</button>
+        </div>
+        <div id="error" class="error" role="alert" hidden></div>
+      </section>
+
+      <section id="results" class="results" aria-live="polite" hidden>
+        <div id="verdict" class="verdict"></div>
+        <p class="model-note">Verdict locked by the deterministic engine. The public demo uses deterministic explanation text because GitHub Pages cannot protect an API key.</p>
+
+        <div class="decision-ledger" aria-label="Decision evidence">
+          <div class="ledger-item"><span>Traffic split</span><strong id="srm-status"></strong><small id="srm-detail"></small></div>
+          <div class="ledger-item"><span>Primary effect</span><strong id="primary-status"></strong><small id="primary-detail"></small></div>
+          <div class="ledger-item"><span>Guardrail</span><strong id="guardrail-status"></strong><small id="guardrail-detail"></small></div>
+          <div class="ledger-item"><span>Stopping plan</span><strong id="stopping-status"></strong><small id="stopping-detail"></small></div>
+          <div class="ledger-item"><span>Novelty</span><strong id="novelty-status"></strong><small id="novelty-detail"></small></div>
+          <div class="ledger-item"><span>Segments</span><strong id="segment-status"></strong><small id="segment-detail"></small></div>
+        </div>
+
+        <div class="chart-section">
+          <div>
+            <h2>Lift by days since exposure</h2>
+            <p>Cumulative absolute lift with a 95% confidence interval. Later days include only users observed that long.</p>
+          </div>
+          <div id="lift-chart" class="chart" role="img" aria-label="Daily cumulative treatment lift chart"></div>
+        </div>
+      </section>
+
+      <section class="method" aria-labelledby="method-title">
+        <div>
+          <p class="kicker">Why this split matters</p>
+          <h2 id="method-title">Python computes. The model communicates.</h2>
+        </div>
+        <p>The full local app uses deterministic tests for every number and an optional structured OpenAI response for wording. The model cannot change the verdict. If it is unavailable or disagrees, the app uses a deterministic fallback.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built by <a href="https://sridharmalladi.online">Sridhar Malladi</a> as an explainable experiment-decision case study.</p>
+    </footer>
+    <script type="module" src="assets/app.js"></script>
+  </body>
+</html>
+

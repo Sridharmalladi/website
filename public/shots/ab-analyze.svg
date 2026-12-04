@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="450" viewBox="0 0 720 450" role="img" aria-labelledby="title description">
+  <title id="title">Experiment Verdict launch result</title>
+  <desc id="description">A clean experiment decision sheet with a launch recommendation, five passing checks, and a lift chart.</desc>
+  <rect width="720" height="450" fill="#f7f7f2"/>
+  <rect x="30" y="28" width="660" height="151" fill="#fff" stroke="#cfd5cf"/>
+  <rect x="30" y="28" width="8" height="151" fill="#13795b"/>
+  <text x="61" y="86" fill="#18201c" font-family="Arial, sans-serif" font-size="42" font-weight="800">LAUNCH</text>
+  <text x="61" y="120" fill="#59645e" font-family="Arial, sans-serif" font-size="17">Primary interval clears the practical threshold.</text>
+  <text x="61" y="151" fill="#18201c" font-family="Arial, sans-serif" font-size="15" font-weight="700">Next: launch with routine monitoring.</text>
+  <g font-family="Arial, sans-serif">
+    <g transform="translate(30 200)">
+      <rect width="126" height="91" fill="#fff" stroke="#cfd5cf"/>
+      <text x="13" y="24" fill="#59645e" font-size="12">Traffic split</text>
+      <text x="13" y="54" fill="#13795b" font-size="19" font-weight="800">PASS</text>
+      <text x="13" y="75" fill="#59645e" font-size="11">p = 1.000</text>
+    </g>
+    <g transform="translate(164 200)">
+      <rect width="126" height="91" fill="#fff" stroke="#cfd5cf"/>
+      <text x="13" y="24" fill="#59645e" font-size="12">Primary</text>
+      <text x="13" y="54" fill="#13795b" font-size="19" font-weight="800">WIN</text>
+      <text x="13" y="75" fill="#59645e" font-size="11">+9.8% lift</text>
+    </g>
+    <g transform="translate(298 200)">
+      <rect width="126" height="91" fill="#fff" stroke="#cfd5cf"/>
+      <text x="13" y="24" fill="#59645e" font-size="12">Guardrail</text>
+      <text x="13" y="54" fill="#13795b" font-size="19" font-weight="800">PASS</text>
+      <text x="13" y="75" fill="#59645e" font-size="11">within margin</text>
+    </g>
+    <g transform="translate(432 200)">
+      <rect width="126" height="91" fill="#fff" stroke="#cfd5cf"/>
+      <text x="13" y="24" fill="#59645e" font-size="12">Stopping</text>
+      <text x="13" y="54" fill="#13795b" font-size="19" font-weight="800">REACHED</text>
+      <text x="13" y="75" fill="#59645e" font-size="11">1,000 users</text>
+    </g>
+    <g transform="translate(566 200)">
+      <rect width="124" height="91" fill="#fff" stroke="#cfd5cf"/>
+      <text x="13" y="24" fill="#59645e" font-size="12">Novelty</text>
+      <text x="13" y="54" fill="#13795b" font-size="19" font-weight="800">STABLE</text>
+      <text x="13" y="75" fill="#59645e" font-size="11">10 days</text>
+    </g>
+  </g>
+  <rect x="30" y="313" width="660" height="109" fill="#fff" stroke="#cfd5cf"/>
+  <line x1="56" y1="390" x2="664" y2="390" stroke="#cfd5cf"/>
+  <path d="M56 386 L123 375 L190 369 L257 354 L324 347 L391 329 L458 326 L525 312 L592 309 L664 300 L664 356 L592 365 L525 369 L458 376 L391 384 L324 391 L257 397 L190 402 L123 406 L56 411 Z" fill="#dce6ff"/>
+  <path d="M56 399 L123 390 L190 385 L257 374 L324 368 L391 354 L458 349 L525 338 L592 335 L664 326" fill="none" stroke="#165dff" stroke-width="4"/>
+  <g fill="#165dff">
+    <circle cx="56" cy="399" r="4"/><circle cx="190" cy="385" r="4"/><circle cx="324" cy="368" r="4"/><circle cx="458" cy="349" r="4"/><circle cx="592" cy="335" r="4"/><circle cx="664" cy="326" r="4"/>
+  </g>
+</svg>

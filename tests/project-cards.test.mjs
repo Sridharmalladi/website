@@ -44,3 +44,15 @@ test("ReadHelp is the first project shown", () => {
 
   assert.match(firstCard ?? "", />ReadHelp</);
 });
+
+test("Experiment Verdict links to the hosted interactive demo", () => {
+  const titleIndex = html.indexOf(">Experiment Verdict<");
+  assert.notEqual(titleIndex, -1, "Experiment Verdict card should be present");
+
+  const articleStart = html.lastIndexOf("<article", titleIndex);
+  const articleEnd = html.indexOf("</article>", titleIndex);
+  const card = html.slice(articleStart, articleEnd + "</article>".length);
+
+  assert.match(card, /href="https:\/\/sridharmalladi\.online\/ab-analyze\/"/);
+  assert.match(card, /Try demo/);
+});

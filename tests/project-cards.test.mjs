@@ -18,6 +18,16 @@ test("project context is available on cards without a details dialog", () => {
   assert.match(css, /focus-within/);
 });
 
+test("every project card shows its primary action without requiring hover", () => {
+  const cards = html.match(/<article class="work-tile">.*?<\/article>/gs) ?? [];
+
+  assert.ok(cards.length > 0, "project cards should be present");
+  for (const card of cards) {
+    assert.match(card, /class="work-tile__cta"/);
+  }
+  assert.match(css, /work-tile__cta/);
+});
+
 test("Focado offers the released DMG as its primary action", () => {
   assert.match(
     html,
@@ -55,4 +65,18 @@ test("Experiment Verdict links to the hosted interactive demo", () => {
 
   assert.match(card, /href="https:\/\/sridharmalladi\.online\/ab-analyze\/"/);
   assert.match(card, /Try demo/);
+});
+
+test("HungerHeal does not advertise a sleeping deployment as live", () => {
+  const titleIndex = html.indexOf(">HungerHeal<");
+  assert.notEqual(titleIndex, -1, "HungerHeal card should be present");
+
+  const articleStart = html.lastIndexOf("<article", titleIndex);
+  const articleEnd = html.indexOf("</article>", titleIndex);
+  const card = html.slice(articleStart, articleEnd + "</article>".length);
+
+  assert.match(card, /href="https:\/\/github\.com\/Sridharmalladi\/healhunger"/);
+  assert.match(card, /View source/);
+  assert.doesNotMatch(card, /work-tile__live/);
+  assert.doesNotMatch(card, /healhunger\.streamlit\.app/);
 });

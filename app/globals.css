@@ -201,11 +201,12 @@ h1, h2, p { margin-top: 0; }
 }
 .work-tile:hover .work-tile__note, .work-tile:focus-within .work-tile__note { opacity: 1; transform: translateY(0); }
 .work-tile__tags { color: var(--accent-2); font-size: 10px; font-weight: 700; }
-.work-tile__action { align-self: flex-start; padding-bottom: 2px; border-bottom: 1px solid currentColor; color: var(--accent); font-weight: 700; }
 .work-tile__content { display: flex; flex-direction: column; align-items: flex-start; padding: 14px 1px 0; }
 .work-tile__title { font: 400 27px/1.15 Iowan Old Style, Palatino Linotype, Georgia, serif; letter-spacing: -.025em; transition: color .2s ease; }
 .work-tile__main:hover .work-tile__title, .work-tile__main:focus-visible .work-tile__title { color: var(--accent-2); }
 .work-tile__teaser { margin-top: 5px; color: #d3d3dc; font-size: 12px; line-height: 1.45; }
+.work-tile__cta { margin-top: 9px; padding-bottom: 2px; border-bottom: 1px solid rgba(238,124,117,.5); color: var(--accent); font-size: 10px; font-weight: 700; }
+.work-tile__main:hover .work-tile__cta, .work-tile__main:focus-visible .work-tile__cta { color: var(--accent-2); border-color: currentColor; }
 .work-tile__source {
   display: inline-block;
   margin-top: 8px;

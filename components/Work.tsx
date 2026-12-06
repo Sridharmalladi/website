@@ -20,12 +20,12 @@ export default function Work() {
                 <span className="work-tile__note">
                   <span className="work-tile__tags">{project.tags.join(" · ")}</span>
                   <span>{project.summary}</span>
-                  <span className="work-tile__action">{project.linkLabel}</span>
                 </span>
               </span>
               <span className="work-tile__content">
                 <span className="work-tile__title">{project.name}</span>
                 <span className="work-tile__teaser">{project.teaser}</span>
+                <span className="work-tile__cta">{project.linkLabel}<span aria-hidden="true"> ↗</span></span>
               </span>
             </>
           );

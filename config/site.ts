@@ -21,7 +21,7 @@ export const site = {
       id: "readhelp",
       teaser: "Read without losing your place.",
       name: "ReadHelp",
-      summary: "A private desktop reader that turns PDF, EPUB, and TXT books into a paced stream while preserving context and progress.",
+      summary: "A dark, private desktop reader that turns PDF, EPUB, RTF, TXT, or pasted text into a paced stream while preserving context and progress.",
       href: "https://sridharmalladi.online/readhelp/?demo=1",
       shot: "/shots/readhelp.svg",
       alt: "ReadHelp desktop reader showing one focused word with reading controls and a 300 words-per-minute setting",

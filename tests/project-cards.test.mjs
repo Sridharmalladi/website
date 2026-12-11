@@ -10,22 +10,21 @@ const css = readdirSync(cssDirectory)
   .map(file => readFileSync(new URL(file, cssDirectory), "utf8"))
   .join("\n");
 
-test("project context is available on cards without a details dialog", () => {
-  assert.match(html, /class="work-tile__note"/);
+test("project context is available in each row without a details dialog", () => {
+  assert.match(html, /class="project-row__summary"/);
   assert.doesNotMatch(html, /<dialog/);
   assert.doesNotMatch(html, />Details<\/button>/);
-  assert.match(css, /work-tile__note/);
-  assert.match(css, /focus-within/);
+  assert.match(css, /project-row__summary/);
 });
 
 test("every project card shows its primary action without requiring hover", () => {
-  const cards = html.match(/<article class="work-tile">.*?<\/article>/gs) ?? [];
+  const cards = html.match(/<article class="project-row">.*?<\/article>/gs) ?? [];
 
   assert.ok(cards.length > 0, "project cards should be present");
   for (const card of cards) {
-    assert.match(card, /class="work-tile__cta"/);
+    assert.match(card, /class="project-row__cta"/);
   }
-  assert.match(css, /work-tile__cta/);
+  assert.match(css, /project-row__cta/);
 });
 
 test("Focado offers the released DMG as its primary action", () => {
@@ -50,7 +49,7 @@ test("ReadHelp opens its hosted demo without exposing the private repository", (
 });
 
 test("ReadHelp is the first project shown", () => {
-  const firstCard = html.match(/<article class="work-tile">.*?<\/article>/s)?.[0];
+  const firstCard = html.match(/<article class="project-row">.*?<\/article>/s)?.[0];
 
   assert.match(firstCard ?? "", />ReadHelp</);
 });
@@ -77,6 +76,6 @@ test("HungerHeal does not advertise a sleeping deployment as live", () => {
 
   assert.match(card, /href="https:\/\/github\.com\/Sridharmalladi\/healhunger"/);
   assert.match(card, /View source/);
-  assert.doesNotMatch(card, /work-tile__live/);
+  assert.doesNotMatch(card, /project-row__live/);
   assert.doesNotMatch(card, /healhunger\.streamlit\.app/);
 });

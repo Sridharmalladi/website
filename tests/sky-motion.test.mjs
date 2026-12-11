@@ -10,15 +10,15 @@ const css = readdirSync(cssDirectory)
   .map(file => readFileSync(new URL(file, cssDirectory), "utf8"))
   .join("\n");
 
-test("the exported landscape has a small bee flight, not a swarm", () => {
-  const beeCount = html.match(/data-ambient="bee"/g)?.length ?? 0;
+test("the exported spatial fallback mirrors the fourteen-project index", () => {
+  const fallback = html.match(/data-spatial-fallback[^>]*>(.*?)<\/div><canvas/s)?.[1] ?? "";
+  const planeCount = fallback.match(/<span/g)?.length ?? 0;
 
-  assert.ok(beeCount >= 1, "expected at least one bee in the exported landscape");
-  assert.ok(beeCount <= 2, `expected no more than two bees, found ${beeCount}`);
-  assert.match(css, /@keyframes sky-bee-flight/);
+  assert.equal(planeCount, 14);
+  assert.match(css, /spatial-field__fallback/);
 });
 
-test("ambient motion stops when reduced motion is requested", () => {
+test("WebGL motion stops when reduced motion is requested", () => {
   assert.match(css, /prefers-reduced-motion:reduce/);
-  assert.match(css, /\.sky \*\{animation:none!important;transition:none!important\}/);
+  assert.match(css, /spatial-field__canvas\{display:none\}/);
 });

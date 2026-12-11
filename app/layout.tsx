@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { site } from "@/config/site";
+import "@fontsource-variable/schibsted-grotesk";
 import "./globals.css";
-import "@/aesthetics/sky.css";
 
 export const metadata: Metadata = {
   title: "Sridhar Malladi",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
 };
-export const viewport: Viewport = { themeColor: "#111a2b", colorScheme: "dark", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#e7ebed", colorScheme: "light", width: "device-width", initialScale: 1 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return <html lang="en"><body>{children}</body></html>;
 }

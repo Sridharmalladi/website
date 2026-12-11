@@ -1,6 +1,6 @@
-import Sky from "@/aesthetics/Sky";
 import CentralClock from "@/components/CentralClock";
 import CopyEmail from "@/components/CopyEmail";
+import SpatialField from "@/components/SpatialField";
 import Work from "@/components/Work";
 import { site } from "@/config/site";
 
@@ -8,9 +8,8 @@ export default function Portfolio() {
   return (
     <>
       <a href="#main" className="skip-link">Skip to content</a>
-      <Sky />
-      <div className="page" id="top">
-        <header className="masthead">
+      <div className="site-shell" id="top">
+        <header className="masthead page-frame">
           <a className="wordmark" href="#top" aria-label="Sridhar Malladi, home">
             <svg className="wordmark__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
               <path d="M16 29C15 22 18 15 16 8M16 21C11 18 9 15 8 12M17 18C22 15 24 12 24 9" />
@@ -27,9 +26,16 @@ export default function Portfolio() {
           </nav>
         </header>
         <main id="main" tabIndex={-1}>
+          <section className="hero page-frame" aria-labelledby="work-title">
+            <SpatialField />
+            <div className="hero__copy">
+              <h1 id="work-title">Things I’ve built.</h1>
+              <p>I like useful tools, honest numbers, and small experiments.</p>
+            </div>
+          </section>
           <Work />
         </main>
-        <footer className="footer"><span>© {new Date().getFullYear()} {site.name}</span><a href="#top">Back to top</a></footer>
+        <footer className="footer page-frame"><span>© {new Date().getFullYear()} {site.name}</span><a href="#top">Back to top</a></footer>
       </div>
     </>
   );

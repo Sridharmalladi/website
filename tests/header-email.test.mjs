@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 const html = readFileSync(new URL("../out/index.html", import.meta.url), "utf8");
-const header = html.match(/<header class="masthead">.*?<\/header>/s)?.[0];
+const header = html.match(/<header class="[^"]*masthead[^"]*">.*?<\/header>/s)?.[0];
 
 test("the exported header exposes one direct-copy email action", () => {
   assert.ok(header, "expected the portfolio masthead in the exported page");

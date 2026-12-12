@@ -101,6 +101,15 @@ body:has(.living-field[data-ready="true"]) .motion-control { display: inline-fle
 .project-row__live, .project-row__status { position: absolute; right: 8px; bottom: 8px; z-index: 1; display: flex; align-items: center; gap: 5px; padding: 5px 7px; background: #25272cf2; color: var(--ink); font-size: 9px; border-radius: 4px; }
 .project-row__live-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--pink); }
 .project-row__actions { margin: auto 4px 0; padding-top: 8px; }
+.project-index[data-selected="true"] .project-row { display: grid; grid-template-columns: 100px minmax(0, 1fr); grid-template-areas: "media heading" "media actions"; gap: 0 16px; align-items: center; padding: 12px; }
+.project-index[data-selected="true"] .project-row__media { grid-area: media; }
+.project-index[data-selected="true"] .project-row__heading { grid-area: heading; padding: 0; }
+.project-index[data-selected="true"] .project-row h3 { font-size: 20px; }
+.project-index[data-selected="true"] .project-row__actions { grid-area: actions; margin: 0; padding: 0; }
+.project-index[data-selected="true"] .project-row__teaser,
+.project-index[data-selected="true"] .project-row__tags { display: none; }
+.project-index[data-selected="true"] .project-row__media .project-row__live,
+.project-index[data-selected="true"] .project-row__media .project-row__status { display: none; }
 .project-row__cta { display: inline-flex; min-height: 44px; align-items: center; gap: 14px; padding: 7px 0; border-bottom: 1px solid #c4b4d65c; font-size: 12px; white-space: nowrap; transition: color .2s; }
 .project-row__cta svg { width: 15px; height: 15px; transition: transform .3s var(--ease); }
 .project-row__cta:hover { color: var(--pink); }
@@ -163,6 +172,9 @@ html.lenis, html.lenis body { height: auto; }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .project-index[data-enhanced="true"] .project-grid { max-height: 66svh; }
   .project-index[data-selected="true"] .project-grid { max-height: 260px; }
+  .project-index[data-selected="true"] .project-row { grid-template-columns: minmax(0, 1fr); grid-template-areas: "media" "heading" "actions"; gap: 8px; padding: 8px; }
+  .project-index[data-selected="true"] .project-row h3 { font-size: 16px; }
+  .project-index[data-selected="true"] .project-row__toggle { gap: 4px; }
   .project-row { padding: 8px 8px 4px; }
   .project-row__heading { padding: 10px 2px 0; }
   .project-row__tags { font-size: 10px; margin: 12px 2px 4px; }

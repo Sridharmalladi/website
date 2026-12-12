@@ -37,6 +37,7 @@ export default function Work() {
   const root = useRef<HTMLDivElement>(null);
   const grid = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const expandedScroll = useRef(0);
   const animation = useRef<gsap.core.Timeline | null>(null);
   const [active, setActive] = useState<string | null>(null);
   const [live, setLive] = useState(false);
@@ -58,12 +59,16 @@ export default function Work() {
     const state = source && !reduced ? Flip.getState(source) : null;
     const previous = active;
     const scrollTop = grid.current.scrollTop;
+    if (!active && id) expandedScroll.current = scrollTop;
     flushSync(() => { setActive(id); setLive(false); });
-    grid.current.scrollTop = scrollTop;
+    grid.current.scrollTop = id ? scrollTop : expandedScroll.current;
+    if (id && !active) {
+      const tile = document.getElementById(`project-${id}`);
+      if (tile) grid.current.scrollTop = tile.offsetTop - grid.current.offsetTop;
+    }
     if (id) {
       stage.current.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
-      const bounds = stage.current.getBoundingClientRect();
-      if (bounds.top < 16 || bounds.bottom > window.innerHeight - 16) stage.current.scrollIntoView({ behavior: "instant", block: "start" });
+      stage.current.scrollIntoView({ behavior: "instant", block: "start" });
       const body = stage.current.querySelector(".project-showcase__body");
       if (body) body.scrollTop = 0;
     } else if (previous) {

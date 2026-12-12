@@ -18,6 +18,7 @@ test("project browser keeps a bounded grid below the selected showcase", async (
   const showcaseBounds = await showcase.boundingBox();
   const gridBounds = await grid.boundingBox();
   expect(gridBounds!.y).toBeGreaterThanOrEqual(showcaseBounds!.y + showcaseBounds!.height);
+  await expect(page.locator("#project-readhelp .project-row__toggle")).toBeInViewport();
   expect((await showcase.locator("img").boundingBox())!.width).toBeGreaterThan(firstBounds!.width);
   await grid.evaluate(element => { element.scrollTop = element.scrollHeight; });
   await expect(page.locator("#project-prepify")).toBeInViewport();
@@ -145,17 +146,16 @@ test("closing a showcase leaves the scrollable grid and its focus intact", async
   await expect(page.locator(".project-index")).toHaveAttribute("data-enhanced", "true");
   const grid = page.locator(".project-grid");
   await grid.evaluate(element => { element.scrollTop = 500; });
-  const position = await grid.evaluate(element => element.scrollTop);
   const toggle = page.locator("#project-partycam .project-row__toggle");
   await toggle.focus();
+  const position = await grid.evaluate(element => element.scrollTop);
   await page.keyboard.press("Enter");
   await page.waitForTimeout(900);
-  const selectedPosition = await grid.evaluate(element => element.scrollTop);
-  expect(selectedPosition).toBeGreaterThanOrEqual(position);
+  await expect(toggle).toBeInViewport();
   await page.keyboard.press("Escape");
   await expect(toggle).toBeFocused();
   await expect(page.locator("#project-showcase")).toBeHidden();
-  expect(await grid.evaluate(element => element.scrollTop)).toBe(selectedPosition);
+  expect(await grid.evaluate(element => element.scrollTop)).toBe(position);
   await grid.focus();
   await page.keyboard.press("Home");
   await expect.poll(() => grid.evaluate(element => element.scrollTop)).toBe(0);

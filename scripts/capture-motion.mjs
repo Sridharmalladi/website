@@ -16,9 +16,12 @@ try {
     await page.waitForTimeout(1800);
     await page.screenshot({ path: `.impeccable/review/dark/${name}.png` });
     await page.screenshot({ path: `.impeccable/review/dark/${name}-full.png`, fullPage: true });
+    await page.locator(".work").scrollIntoViewIfNeeded();
+    await page.locator(".project-index").screenshot({ path: `.impeccable/review/dark/${name}-grid.png` });
     await page.locator("#project-readhelp .project-row__toggle").click();
     await page.waitForTimeout(1300);
-    await page.locator("#project-readhelp").screenshot({ path: `.impeccable/review/dark/${name}-expanded.png` });
+    await page.locator("#project-showcase").screenshot({ path: `.impeccable/review/dark/${name}-expanded.png` });
+    await page.locator(".project-index").screenshot({ path: `.impeccable/review/dark/${name}-browser.png` });
     await context.close();
   }
   for (const reduced of [false, true]) {

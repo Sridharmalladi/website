@@ -23,5 +23,5 @@ test("all project summaries and links remain available before JavaScript runs", 
 
 test("live previews are opt-in and never load fourteen applications on entry", () => {
   assert.doesNotMatch(html, /<iframe/);
-  assert.equal(html.match(/>Use live demo</g)?.length, 2);
+  assert.match(html, /id="project-showcase"[^>]+hidden/);
 });

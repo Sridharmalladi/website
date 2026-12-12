@@ -24,13 +24,6 @@ export default function MotionDirector() {
         .to(".hero__line:first-child", { xPercent: -12 }, 0)
         .to(".hero__line:last-child", { xPercent: 8 }, 0);
 
-      gsap.utils.toArray<HTMLElement>(".project-row").forEach((row, index) => {
-        gsap.fromTo(row.querySelector(".project-row__rule"), { scaleX: .08 }, {
-          scaleX: 1, ease: "none", transformOrigin: index % 2 ? "right" : "left",
-          scrollTrigger: { trigger: row, start: "top 94%", end: "top 60%", scrub: .5 },
-        });
-      });
-
       const refresh = () => ScrollTrigger.refresh();
       void document.fonts.ready.then(refresh);
       window.addEventListener("portfolio:layout", refresh);

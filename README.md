@@ -33,7 +33,7 @@ npm run preview
 
 After replacing source screenshots, run `npm run assets` to regenerate the checked-in optimized images and social card.
 
-The project index transforms compact previews into full product showcases using GSAP FLIP. Every direct project link remains visible. ReadHelp and Experiment Verdict can load their real demos on request. Petals flow left to right, respond to the pointer, pause in hidden tabs, and provide a visible pause control. Reduced-motion and data-saving devices keep a static composition. All project summaries and links remain readable without JavaScript. The supplied portrait appears in the header and browser icon; LinkedIn, Gmail, and GitHub use accessible icon links.
+The project browser uses a bounded, independently scrollable grid: three columns on desktop and two on mobile. Selecting a preview magnifies its screenshot into a focused showcase above the grid using GSAP FLIP. No project is selected automatically. Closing returns keyboard focus to the selected tile; the grid retains its scroll position. Every direct project link remains visible. ReadHelp and Experiment Verdict can load their real demos on request. Petals flow left to right, respond to the pointer, pause in hidden tabs, and provide a visible pause control. Reduced-motion and data-saving devices keep a static composition. All project summaries and links remain readable without JavaScript. The supplied portrait appears in the header and browser icon; LinkedIn, Gmail, and GitHub use accessible icon links.
 
 Run `npm run test:browser` after building to check every showcase, keyboard focus, touch layouts, interrupted transitions, live demo loading, no-JavaScript content, and reduced motion. The browser suite uses installed Google Chrome.
 

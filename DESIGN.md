@@ -38,13 +38,13 @@ typography:
     letterSpacing: "-0.035em"
   project-title:
     fontFamily: '"Schibsted Grotesk Variable", "Helvetica Neue", sans-serif'
-    fontSize: "clamp(25px, 2.9vw, 43px)"
+    fontSize: "clamp(20px, 1.9vw, 28px)"
     fontWeight: 450
-    lineHeight: 1.08
-    letterSpacing: "-0.035em"
+    lineHeight: 1.15
+    letterSpacing: "-0.025em"
   body:
     fontFamily: '"Schibsted Grotesk Variable", "Helvetica Neue", sans-serif'
-    fontSize: "18px"
+    fontSize: "15px"
     lineHeight: 1.7
   label:
     fontFamily: '"Schibsted Grotesk Variable", "Helvetica Neue", sans-serif'
@@ -70,12 +70,12 @@ typography:
     fontSize: "17px"
     lineHeight: 1.65
   project-title-open:
-    fontSize: "clamp(38px, 5vw, 68px)"
+    fontSize: "clamp(28px, 3vw, 44px)"
     fontWeight: 450
     lineHeight: 1.08
     letterSpacing: "-0.035em"
   project-title-mobile-open:
-    fontSize: "37px"
+    fontSize: "26px"
     fontWeight: 450
     lineHeight: 1.08
     letterSpacing: "-0.035em"
@@ -91,7 +91,7 @@ typography:
     letterSpacing: "-0.04em"
 rounded:
   control: "4px"
-  project: "5px"
+  project: "6px"
   preview: "8px"
   tag: "30px"
 spacing:
@@ -111,7 +111,7 @@ components:
   project-toggle:
     textColor: "{colors.ink}"
     typography: "{typography.project-title}"
-    height: "48px"
+    height: "44px"
   project-link:
     textColor: "{colors.ink}"
     padding: "7px 0"
@@ -140,7 +140,7 @@ components:
 
 A continuous charcoal field carries pink and lavender petals flowing left to right. Warm ivory type and soft pink signals keep the atmosphere comfortable while real product screenshots provide the visual evidence.
 
-The portfolio opens with its kinetic headline, followed by a compact project index that opens into generous showcases. No individual project is featured above the collection. The same image moves between project states; controls remain quiet and direct links remain visible. The supplied portrait is the personal identity in the header and favicon.
+The portfolio opens with its kinetic headline, followed by a boxed project browser. Nothing is selected automatically. Selecting a real screenshot magnifies it into a focused showcase above an independently scrolling grid. Controls remain quiet and direct links remain visible. The supplied portrait is the personal identity in the header and favicon.
 
 **Key Characteristics:**
 
@@ -180,8 +180,8 @@ Ribbon fallback edges use #b8a5c755, #e0b6c333, and #929eb744; their base hues a
 
 - **Display:** 450 weight, clamp(80px, 10vw, 152px), .95 line-height, -.04em tracking. At 760px and below: clamp(68px, 16.6vw, 115px), .99 line-height.
 - **Headline:** 450 weight, 48px, 1 line-height, -.035em tracking; 36px on mobile.
-- **Project title:** 450 weight, clamp(25px, 2.9vw, 43px), 1.08 line-height, -.035em tracking. Expanded: clamp(38px, 5vw, 68px). Mobile: 25px closed and 37px expanded.
-- **Body:** Summaries use 18px at 1.7; below 1100px use 16px, with 1.65 line-height on mobile. The hero introduction uses 17px at 1.65, reduced to 15px on mobile.
+- **Project title:** Tile titles use 450 weight, clamp(20px, 1.9vw, 28px), 1.15 line-height, and -.025em tracking. Showcase titles use clamp(28px, 3vw, 44px). Mobile uses 18px tile titles and 26px showcase titles.
+- **Body:** Summaries use 15px at 1.7, with 1.65 line-height on mobile. The hero introduction uses 17px at 1.65, reduced to 15px on mobile.
 - **Label:** Navigation and supporting labels use 13px; project tags use 11px, external project actions 12px, and technology tags 11px.
 - **Small type variants:** 9px is reserved for image status; 10px serves expanded status, motion control, mobile clock, and mobile project tags. Technology tags, mobile captions, teasers, footer, and project actions use 11px. Desktop clock, footer, and demo/source/close actions use 12px. An expanded mobile teaser uses 14px at 1.5. Mobile wordmark and hero introduction use 15px; body and narrow-screen summaries use 16px. The wordmark, introduction, and expanded desktop teaser use 17px.
 
@@ -193,7 +193,7 @@ The centered frame is min(1320px, calc(100% - 112px)). At 1100px and below, side
 
 The hero is calc(85svh - 104px), with a 600px minimum and 850px maximum. Copy occupies 85% and begins at 16% of the hero height. Mobile uses calc(76svh - 128px), a 480px minimum, and full-width copy at 14% from the top. The hero contains no project screenshot.
 
-The work section uses 70px top and 120px bottom padding; mobile uses 44px and 72px. Closed project rows align 176px media, fluid copy, and 145px actions, with a clamp(28px, 4vw, 64px) column gap. Expanded rows use a .7:1.3 content split plus the action column, with 44px by 56px gaps. Mobile closed rows use a 76px thumbnail column; open rows become one column in heading, action, image, detail order.
+The work section uses 70px top and 120px bottom padding; mobile uses 44px and 72px. A three-column project grid has 16px gaps and a height capped at min(700px, 76svh), with native internal scrolling. Mobile uses two columns, 12px gaps, and a 66svh cap. When selected, a separate showcase appears above the grid, which becomes a 280px browsing shelf (260px on mobile). The showcase body uses a 1.35:1 image/detail split; mobile stacks image then details. Its body scrolls independently if the content exceeds 58svh (57svh on mobile). Both scroll regions bypass Lenis and contain overscroll. Without JavaScript the grid has no height cap, and every summary remains visible.
 
 ## Elevation & Depth
 
@@ -211,7 +211,7 @@ The fixed, pointer-transparent Canvas field contains 38 petals on desktop and 22
 
 ## Shapes
 
-Rounded corners are small and material-specific: 8px on the hero preview, 5px on project images, and 4px on demo controls and status labels. Technology tags use a 30px radius. The toggle is a 30px circle, reduced to 25px on mobile; its plus rotates 45deg in the open state. One-pixel dividers define the project index without outer card containers.
+Project tiles and the showcase use 12px corners and a single thin rule. Images have 6px corners; demo controls and status labels have 4px corners. Technology tags use a 30px radius. A lavender outline and slate fill distinguish the selected tile; hover changes the border rather than scaling the entire card.
 
 ## Components
 
@@ -223,11 +223,11 @@ A thin lower rule, the supplied portrait, the name, and the Central clock create
 
 Pink and lavender petals move left to right behind the content. A fixed 40px-minimum pause/resume control appears only when Canvas is ready; it uses 10px muted text, 8px by 12px padding, a thin rule, and 30px corners. Its aria-pressed state reflects playback, and reduced motion hides it. GSAP introduces masked headline lines over 1.25s; scrolling offsets the two text lines in opposing directions. Lenis is the sole smooth-scroll engine, with a 1.05s duration, and defers to reduced-motion preferences.
 
-### Transforming project row
+### Project browser and magnified showcase
 
-The title is a real button with aria-expanded and aria-controls. Existing details exit over .15s with .015s stagger before layout changes. Opening a showcase moves the same image and interpolates heading font size through GSAP FLIP over .85s with power4.inOut, repositions neighboring rows, and reveals details over .5s with .065s stagger at a .36s timeline offset. The external project action remains available in both states. Escape closes the open showcase and returns focus to its title. Before enhancement, project details remain visible and nonfunctional enhancement controls stay hidden.
+Each title is a real button with aria-expanded and aria-controls; the screenshot is also a touch/click target. GSAP FLIP magnifies the selected screenshot into the shared showcase over .75s with power4.inOut. Details enter over .45s with a .055s stagger, beginning at .25s. The selected heading receives focus, while Escape or Close returns it to the tile. The grid remains available beneath the showcase and retains its scroll position. Native keyboard scrolling works in the focusable grid region. Switching projects interrupts the previous animation cleanly. Before enhancement, all original summaries and source links remain visible; direct project actions are always present. Reduced motion changes state instantly.
 
-Only an expanded screenshot responds to mouse tilt, with 7deg vertical and 9deg horizontal ranges. Coarse pointers and reduced motion suppress that transform. ReadHelp and Experiment Verdict expose opt-in live demos; source links preserve their original destinations.
+Only the magnified screenshot responds to mouse tilt, with 5deg vertical and 7deg horizontal ranges. Coarse pointers and reduced motion suppress that transform. ReadHelp and Experiment Verdict expose opt-in live demos; source links preserve their original destinations.
 
 ### Demo button and technology tags
 
@@ -250,7 +250,7 @@ A thin top rule separates a quiet two-ended footer. It uses muted 12px type, a 1
 ### Don't:
 
 - **Don't** reintroduce the discarded porcelain optical-bench identity.
-- **Don't** add outer cards, repeated panel chrome, or competing decorative objects to the project index.
+- **Don't** add nested cards, competing decorative objects, or automatic featured-project selections. The boxed grid is an explicit user-selected direction.
 - **Don't** add another font family or another smooth-scroll engine.
 - **Don't** require pointer tilt or WebGL to understand or access the work.
 - **Don't** replace screenshots with invented project imagery or add unsupported claims.

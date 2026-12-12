@@ -16,12 +16,12 @@ test("the first viewport has a semantic hero and a static living-field fallback"
   assert.match(html, /data-living-canvas/);
 });
 
-test("the project index is an editorial list rather than a card grid", () => {
+test("the project browser preserves all fourteen projects in its grid", () => {
   const rows = html.match(/<article class="project-row/g) ?? [];
 
   assert.equal(rows.length, 14);
-  assert.doesNotMatch(html, /class="work-grid"/);
-  assert.match(css, /\.project-row/);
+  assert.match(html, /class="project-grid" role="region" aria-label="Browse all projects"/);
+  assert.match(css, /\.project-grid/);
 });
 
 test("the spatial scene and motion have accessible low-cost fallbacks", () => {

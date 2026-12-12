@@ -26,9 +26,9 @@ Visitors scan on desktop or mobile, compare project screenshots and summaries, o
 
 - Static-exported Next.js site deployed at the existing custom domain.
 - Preserve the existing project order, project information, screenshots, links, metadata, social links, email-copy behavior, Texas clock, sitemap, robots file, and static demos under `public/`.
-- Add no new visible copy.
+- Preserve every factual description. New copy is limited to truthful wayfinding and interaction controls.
 - Reuse the current stack where practical.
-- Add selective Three.js depth, restrained pointer response, scroll choreography, accessible fallbacks, responsive behavior, and bounded rendering cost.
+- Add a persistent living background, expressive project transformations, scroll choreography, accessible fallbacks, responsive behavior, and bounded rendering cost.
 
 ## Brand Commitments
 

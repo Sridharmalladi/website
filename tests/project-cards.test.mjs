@@ -11,14 +11,14 @@ const css = readdirSync(cssDirectory)
   .join("\n");
 
 test("project context is available in each row without a details dialog", () => {
-  assert.match(html, /class="project-row__summary"/);
+  assert.match(html, /class="project-row__summary(?: [^"]*)?"/);
   assert.doesNotMatch(html, /<dialog/);
   assert.doesNotMatch(html, />Details<\/button>/);
   assert.match(css, /project-row__summary/);
 });
 
-test("every project card shows its primary action without requiring hover", () => {
-  const cards = html.match(/<article class="project-row">.*?<\/article>/gs) ?? [];
+test("every project shows its primary action without requiring hover", () => {
+  const cards = html.match(/<article class="project-row"[^>]*>.*?<\/article>/gs) ?? [];
 
   assert.ok(cards.length > 0, "project cards should be present");
   for (const card of cards) {
@@ -36,7 +36,7 @@ test("Focado offers the released DMG as its primary action", () => {
 });
 
 test("ReadHelp opens its hosted demo without exposing the private repository", () => {
-  const titleIndex = html.indexOf(">ReadHelp<");
+  const titleIndex = html.indexOf('id="project-readhelp"');
   assert.notEqual(titleIndex, -1, "ReadHelp card should be present");
 
   const articleStart = html.lastIndexOf("<article", titleIndex);
@@ -49,7 +49,7 @@ test("ReadHelp opens its hosted demo without exposing the private repository", (
 });
 
 test("ReadHelp is the first project shown", () => {
-  const firstCard = html.match(/<article class="project-row">.*?<\/article>/s)?.[0];
+  const firstCard = html.match(/<article class="project-row"[^>]*>.*?<\/article>/s)?.[0];
 
   assert.match(firstCard ?? "", />ReadHelp</);
 });

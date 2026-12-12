@@ -26,13 +26,16 @@ npm run preview
 - `config/site.ts`: identity, project content, and contact links.
 - `components/`: page sections and small interactive controls.
 - `app/globals.css`: colors, typography, responsive layouts, and focus styles.
-- `components/SpatialField.tsx`: the progressive-enhancement Three.js hero scene.
+- `components/LivingField.tsx`: the persistent Three.js ribbon field and static fallback.
+- `components/MotionDirector.tsx`: GSAP choreography and the sole Lenis scroll engine.
 - `public/`: project screenshots and other static assets.
 - `app/layout.tsx`: document metadata.
 
 After replacing source screenshots, run `npm run assets` to regenerate the checked-in optimized images and social card.
 
-The editorial project index shows every project with its full context and primary action visible. The hero enhances a static fourteen-plane composition with a pointer- and scroll-responsive Three.js scene on capable devices; touch, reduced-motion, and constrained devices keep the lightweight fallback. Use real screenshots, descriptive links, semantic headings, and reduced-motion styles. Check narrow screens and keyboard navigation when changing the layout.
+The project index transforms compact previews into full product showcases using GSAP FLIP. Every direct project link remains visible. ReadHelp and Experiment Verdict can load their real demos on request. The ribbon field stays alive at rest, responds to the pointer, pauses in hidden tabs, and provides a visible pause control. Reduced-motion and data-saving devices keep a static composition. All project summaries and links remain readable without JavaScript.
+
+Run `npm run test:browser` after building to check every showcase, keyboard focus, touch layouts, interrupted transitions, live demo loading, no-JavaScript content, and reduced motion. The browser suite uses installed Google Chrome.
 
 `legacy/` preserves the previous site and is excluded from the current build.
 

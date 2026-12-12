@@ -10,10 +10,10 @@ const css = readdirSync(cssDirectory)
   .map(file => readFileSync(new URL(file, cssDirectory), "utf8"))
   .join("\n");
 
-test("the first viewport has a semantic hero and a static spatial fallback", () => {
+test("the first viewport has a semantic hero and a static living-field fallback", () => {
   assert.match(html, /<section[^>]+class="[^"]*hero[^"]*"/);
-  assert.match(html, /data-spatial-fallback/);
-  assert.match(html, /data-spatial-canvas/);
+  assert.match(html, /data-living-fallback/);
+  assert.match(html, /data-living-canvas/);
 });
 
 test("the project index is an editorial list rather than a card grid", () => {
@@ -26,6 +26,6 @@ test("the project index is an editorial list rather than a card grid", () => {
 
 test("the spatial scene and motion have accessible low-cost fallbacks", () => {
   assert.match(css, /prefers-reduced-motion:reduce/);
-  assert.match(css, /\.spatial-field__fallback/);
+  assert.match(css, /\.living-field__still/);
   assert.match(css, /@media\s*\(hover:\s*none\)/);
 });

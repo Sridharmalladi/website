@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CENTRAL_TIME_ZONE } from "@/aesthetics/palette";
 
 export default function CentralClock() {
   const [now, setNow] = useState<Date | null>(null);
@@ -15,7 +14,7 @@ export default function CentralClock() {
 
   const time = now
     ? new Intl.DateTimeFormat("en-US", {
-        timeZone: CENTRAL_TIME_ZONE,
+        timeZone: "America/Chicago",
         hour: "numeric",
         minute: "2-digit",
       }).format(now)

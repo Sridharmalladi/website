@@ -12,7 +12,7 @@ Inferred from the supplied brief and existing portfolio: prospective collaborato
 
 ## Product Purpose
 
-Present Sridhar Malladi's existing projects clearly, preserve direct access to every live demo, source repository, download, social profile, and email-copy action, and make the breadth and quality of the work easy to assess.
+Present Sridhar Malladi's existing projects clearly, preserve direct access to every live demo, source repository, download, social profile, and email contact, and make the breadth and quality of the work easy to assess.
 
 ## Positioning
 
@@ -20,12 +20,12 @@ The portfolio is evidence-led: real project screenshots, plain descriptions, con
 
 ## Operating Context
 
-Visitors scan on desktop or mobile, compare project screenshots and summaries, open live projects or source repositories in new tabs, copy the email address, and check the current time in Texas.
+Visitors scan on desktop or mobile, compare project screenshots and summaries, open live projects or source repositories in new tabs, follow the email link, and check the current time in Texas.
 
 ## Capabilities and Constraints
 
 - Static-exported Next.js site deployed at the existing custom domain.
-- Preserve the existing project order, project information, screenshots, links, metadata, social links, email-copy behavior, Texas clock, sitemap, robots file, and static demos under `public/`.
+- Preserve the existing project order, project information, screenshots, links, metadata, social links, Texas clock, sitemap, robots file, and static demos under `public/`. Email now uses a direct mailto link at the user's request.
 - Preserve every factual description. New copy is limited to truthful wayfinding and interaction controls.
 - Reuse the current stack where practical.
 - Add a persistent living background, expressive project transformations, scroll choreography, accessible fallbacks, responsive behavior, and bounded rendering cost.

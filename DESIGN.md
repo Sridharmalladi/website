@@ -138,14 +138,14 @@ components:
 
 **Creative North Star: "The Living Studio"**
 
-A continuous charcoal field carries translucent moving ribbons and the actual work. Warm ivory type, lavender annotations, and soft pink signals keep the atmosphere comfortable while real product screenshots provide the visual evidence.
+A continuous charcoal field carries pink and lavender petals flowing left to right. Warm ivory type and soft pink signals keep the atmosphere comfortable while real product screenshots provide the visual evidence.
 
-The portfolio is an experience: a large kinetic headline introduces a suspended ReadHelp preview, then a compact project index opens into generous showcases. The same image moves between states; controls remain quiet and direct links remain visible. Every project and factual detail survives the change of visual world.
+The portfolio opens with its kinetic headline, followed by a compact project index that opens into generous showcases. No individual project is featured above the collection. The same image moves between project states; controls remain quiet and direct links remain visible. The supplied portrait is the personal identity in the header and favicon.
 
 **Key Characteristics:**
 
 - Continuous charcoal, warm type, and restrained pastel signals.
-- Translucent ribbons that remain active at rest.
+- Blossom petals that flow left to right even at rest.
 - Real project images that transform into expanded showcases.
 - One grotesk voice with large type and generous outer margins.
 - Complete static content and reduced-motion fallbacks.
@@ -157,7 +157,7 @@ The palette pairs a comfortable dark ground with warm ivory and low-chroma laven
 ### Primary
 
 - **Lavender** (#c4b4d6): Project tags, toggle affordances, selection, and demo-button fill.
-- **Soft Pink** (#e0b6c3): Focus outlines, wordmark petals, live dots, hover accents, and navigation underlines.
+- **Soft Pink** (#e0b6c3): Flowing petals, focus outlines, live dots, and hover accents.
 
 ### Neutral
 
@@ -191,13 +191,13 @@ Ribbon fallback edges use #b8a5c755, #e0b6c333, and #929eb744; their base hues a
 
 The centered frame is min(1320px, calc(100% - 112px)). At 1100px and below, side margins become 36px; at 760px and below, they become 20px. The masthead is a 104px three-column grid, changing to a 112px two-row arrangement on mobile.
 
-The hero is calc(100svh - 104px), with a 720px minimum and 1050px maximum. Copy occupies 64% and begins at 22% of the hero height; the preview is 46% wide, offset right and rotated -5deg. Mobile gives copy full width at 8% from the top and places the 86%-wide preview near the bottom of a hero with a 730px minimum.
+The hero is calc(85svh - 104px), with a 600px minimum and 850px maximum. Copy occupies 85% and begins at 16% of the hero height. Mobile uses calc(76svh - 128px), a 480px minimum, and full-width copy at 14% from the top. The hero contains no project screenshot.
 
 The work section uses 70px top and 120px bottom padding; mobile uses 44px and 72px. Closed project rows align 176px media, fluid copy, and 145px actions, with a clamp(28px, 4vw, 64px) column gap. Expanded rows use a .7:1.3 content split plus the action column, with 44px by 56px gaps. Mobile closed rows use a 76px thumbnail column; open rows become one column in heading, action, image, detail order.
 
 ## Elevation & Depth
 
-Depth belongs to product imagery and the moving ribbon field. Text, navigation, and the project index remain flat.
+Depth belongs to product imagery and the tumbling petal field. Text, navigation, and the project index remain flat.
 
 ### Shadow Vocabulary
 
@@ -205,7 +205,7 @@ Depth belongs to product imagery and the moving ribbon field. Text, navigation, 
 - **Expanded image:** 18px 32px 56px #11131d59.
 - **Static ribbon sheen:** inset 0 22px 28px #c4b4d615.
 
-The fixed, pointer-transparent ribbon field contains three folded shader planes. Its canvas fades in over 1.2s; static translucent curves remain available for reduced motion, save-data, WebGL failure, or context loss. Rendering pauses when the page is hidden or the visitor presses Pause background. Device pixel ratio is capped at 1 on narrow screens and 1.5 otherwise. A full-width .65 charcoal reading scrim shields work text; a local radial scrim shields hero copy without creating a visible panel.
+The fixed, pointer-transparent Canvas field contains 38 petals on desktop and 22 on narrow screens, drifting left to right with independent vertical paths and tumbling. Static petals remain available for reduced motion, save-data, or missing Canvas support. Rendering pauses when the page is hidden or the visitor presses Pause background. Device pixel ratio is capped at 1 on narrow screens and 1.5 otherwise. A full-width .65 charcoal reading scrim shields work text; a local radial scrim shields hero copy.
 
 **The Evidence Depth Rule.** Apply lift, perspective, and tilt to real project images; keep controls and prose grounded on the charcoal field.
 
@@ -217,11 +217,11 @@ Rounded corners are small and material-specific: 8px on the hero preview, 5px on
 
 ### Masthead and navigation
 
-A thin lower rule, compact botanical wordmark, Central clock, and plain links create a quiet header. Navigation gaps are 28px, reduced to 24px on mobile. Pink 1px underlines reveal over .3s using cubic-bezier(.16, 1, .3, 1). Global keyboard focus is a 2px pink outline with 6px offset. Email retains its copy success and fallback-address states; the error surface is 240px wide with 16px padding.
+A thin lower rule, the supplied portrait, the name, and the Central clock create a quiet header. The portrait is 48px on desktop and 40px on mobile; its optimized WebP and PNG favicon retain the supplied transparent artwork. LinkedIn, Gmail, and GitHub are locally embedded Material Design Icons from Iconify with accessible labels and 44px targets. Gmail links directly to mailto. Navigation gaps are 12px, reduced to 8px on mobile. Global keyboard focus is a 2px pink outline with 6px offset.
 
-### Living field and hero preview
+### Living field and hero
 
-Three translucent ribbons move continuously behind the content. A fixed 40px-minimum pause/resume control appears only when WebGL is ready; it uses 10px muted text, 8px by 12px padding, a thin rule, and 30px corners. Its aria-pressed state reflects playback, and reduced motion hides it. The preview shows the real ReadHelp screenshot and links directly to its demo. GSAP introduces masked headline lines over 1.25s and the preview over 1.35s; scrolling offsets the two text lines in opposing directions and raises the preview. Lenis is the sole smooth-scroll engine, with a 1.05s duration, and defers to reduced-motion preferences.
+Pink and lavender petals move left to right behind the content. A fixed 40px-minimum pause/resume control appears only when Canvas is ready; it uses 10px muted text, 8px by 12px padding, a thin rule, and 30px corners. Its aria-pressed state reflects playback, and reduced motion hides it. GSAP introduces masked headline lines over 1.25s; scrolling offsets the two text lines in opposing directions. Lenis is the sole smooth-scroll engine, with a 1.05s duration, and defers to reduced-motion preferences.
 
 ### Transforming project row
 
@@ -244,7 +244,7 @@ A thin top rule separates a quiet two-ended footer. It uses muted 12px type, a 1
 - **Do** use #25272c as the continuous page ground and #f1eee7 for primary text.
 - **Do** preserve real project images, content, destinations, and direct external actions.
 - **Do** let the same screenshot transform between the compact index and expanded showcase.
-- **Do** keep reduced motion, static ribbon fallbacks, keyboard focus, and Escape close behavior complete.
+- **Do** keep reduced motion, static petal fallbacks, keyboard focus, and Escape close behavior complete.
 - **Do** use the existing 1100px and 760px layout breakpoints.
 
 ### Don't:

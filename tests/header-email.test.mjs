@@ -5,10 +5,19 @@ import test from "node:test";
 const html = readFileSync(new URL("../out/index.html", import.meta.url), "utf8");
 const header = html.match(/<header class="[^"]*masthead[^"]*">.*?<\/header>/s)?.[0];
 
-test("the exported header exposes one direct-copy email action", () => {
+test("the exported header exposes three labeled icon links and the supplied portrait", () => {
   assert.ok(header, "expected the portfolio masthead in the exported page");
-  assert.equal(header.match(/aria-label="Copy my email address"/g)?.length ?? 0, 1);
-  assert.doesNotMatch(header, /href="mailto:/);
-  assert.doesNotMatch(header, /masthead__copy/);
-  assert.match(header, />Email<\/button>/);
+  assert.match(header, /href="mailto:sridhar\.malladi05@gmail\.com" aria-label="Email Sridhar Malladi"/);
+  assert.equal(header.match(/class="social-icon"/g)?.length, 3);
+  assert.match(header, /aria-label="LinkedIn, opens in a new tab"/);
+  assert.match(header, /aria-label="GitHub, opens in a new tab"/);
+  assert.match(header, /src="\/portrait\.webp"/);
+  assert.doesNotMatch(header, /wordmark__mark|wordmark__petal/);
+});
+
+test("projects are shown only in the project collection", () => {
+  const hero = html.match(/<section class="hero page-frame".*?<\/section>/s)?.[0] ?? "";
+  assert.doesNotMatch(hero, /ReadHelp|hero-preview/);
+  assert.match(html, /data-flow="left-to-right"/);
+  assert.match(html, /href="\/icon\.png\?/);
 });

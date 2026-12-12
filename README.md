@@ -26,14 +26,14 @@ npm run preview
 - `config/site.ts`: identity, project content, and contact links.
 - `components/`: page sections and small interactive controls.
 - `app/globals.css`: colors, typography, responsive layouts, and focus styles.
-- `components/LivingField.tsx`: the persistent Three.js ribbon field and static fallback.
+- `components/LivingField.tsx`: the lightweight Canvas petal flow and static fallback.
 - `components/MotionDirector.tsx`: GSAP choreography and the sole Lenis scroll engine.
 - `public/`: project screenshots and other static assets.
 - `app/layout.tsx`: document metadata.
 
 After replacing source screenshots, run `npm run assets` to regenerate the checked-in optimized images and social card.
 
-The project index transforms compact previews into full product showcases using GSAP FLIP. Every direct project link remains visible. ReadHelp and Experiment Verdict can load their real demos on request. The ribbon field stays alive at rest, responds to the pointer, pauses in hidden tabs, and provides a visible pause control. Reduced-motion and data-saving devices keep a static composition. All project summaries and links remain readable without JavaScript.
+The project index transforms compact previews into full product showcases using GSAP FLIP. Every direct project link remains visible. ReadHelp and Experiment Verdict can load their real demos on request. Petals flow left to right, respond to the pointer, pause in hidden tabs, and provide a visible pause control. Reduced-motion and data-saving devices keep a static composition. All project summaries and links remain readable without JavaScript. The supplied portrait appears in the header and browser icon; LinkedIn, Gmail, and GitHub use accessible icon links.
 
 Run `npm run test:browser` after building to check every showcase, keyboard focus, touch layouts, interrupted transitions, live demo loading, no-JavaScript content, and reduced motion. The browser suite uses installed Google Chrome.
 

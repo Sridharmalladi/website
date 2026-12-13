@@ -1,6 +1,6 @@
 # Sridhar Malladi
 
-Personal portfolio at [sridharmalladi.online](https://sridharmalladi.online), built with Next.js, React, TypeScript, and plain CSS. The site exports static files for GitHub Pages.
+My portfolio site: projects I have built, what I work on, and ways to reach me. The site is built with Next.js and published as static pages.
 
 ## Develop
 

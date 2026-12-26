@@ -23,7 +23,7 @@ export default function LivingField() {
       const context = element.getContext("2d", { alpha: true });
       if (!context) return;
 
-      const petals = Array.from({ length: window.innerWidth < 760 ? 22 : 38 }, (_, index) => ({
+      const petals = Array.from({ length: window.innerWidth < 760 ? 26 : 54 }, (_, index) => ({
         start: ((index * 0.61803398875) % 1),
         height: ((Math.sin(index * 91.345 + 8) * 43758.5453) % 1 + 1) % 1,
         size: 5 + (index * 7 % 12),

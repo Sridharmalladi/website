@@ -29,11 +29,13 @@ export default function Portfolio() {
           <section className="hero page-frame" aria-labelledby="work-title">
             <div className="hero__copy">
               <h1 id="work-title" aria-label="Things I’ve built."><span className="hero__line" aria-hidden="true"><span>Things</span></span><span className="hero__line" aria-hidden="true"><span>I’ve built.</span></span></h1>
-              <p className="hero__intro">I like useful tools, honest numbers, and small experiments.</p>
+              </div>
+            <div className="hero__aside"><p className="hero__role">AI engineer &amp; builder</p><p className="hero__intro">I like useful tools, honest numbers, and small experiments.</p>
               <a className="hero__explore" href="#work">Explore projects<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6" /></svg></a>
             </div>
           </section>
           <Work />
+          <section className="contact page-frame" aria-labelledby="contact-title"><div><p>Have something in mind?</p><h2 id="contact-title">Let’s build something useful.</h2></div><a href={`mailto:${site.socials.email}`}>Get in touch<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg></a></section>
         </main>
         <footer className="footer page-frame"><span>© {new Date().getFullYear()} {site.name}</span><a href="#top">Back to top</a></footer>
       </div>

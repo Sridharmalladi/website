@@ -16,7 +16,7 @@ function Arrow() {
 }
 
 function ProjectImage({ project, large = false }: { project: Project; large?: boolean }) {
-  return <Image src={large && project.featured ? `/shots/${project.id}-1440.webp` : project.shot} alt={project.alt} width={720} height={450} loading="lazy" sizes={large ? "(max-width: 760px) 90vw, 60vw" : "(max-width: 760px) 45vw, 33vw"} data-flip-id={`preview-${project.id}`} />;
+  return <Image src={large && project.featured ? `/shots/${project.id}-1440.webp` : project.shot} alt={project.alt} width={720} height={450} loading="lazy" sizes={large ? "(max-width: 760px) 90vw, 60vw" : "(max-width: 760px) 90vw, 50vw"} data-flip-id={`preview-${project.id}`} />;
 }
 
 function Status({ project }: { project: Project }) {
@@ -84,7 +84,7 @@ export default function Work() {
 
   return (
     <section className="work page-frame" id="work" aria-label="Projects">
-      <div className="work__heading"><h2>Projects</h2><span>{site.projects.length} experiments &amp; useful tools</span></div>
+      <div className="work__heading"><h2>Selected work</h2><span>{site.projects.length} experiments &amp; useful tools</span></div>
       <div ref={root} className="project-index" data-enhanced={enhanced} data-selected={Boolean(project)} onKeyDown={event => {
         if (event.key === "Escape" && active) { event.preventDefault(); select(null); }
       }}>

@@ -37,7 +37,6 @@ export default function Work() {
   const root = useRef<HTMLDivElement>(null);
   const grid = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const expandedScroll = useRef(0);
   const animation = useRef<gsap.core.Timeline | null>(null);
   const [active, setActive] = useState<string | null>(null);
   const [live, setLive] = useState(false);
@@ -58,21 +57,12 @@ export default function Work() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const state = source && !reduced ? Flip.getState(source) : null;
     const previous = active;
-    const scrollTop = grid.current.scrollTop;
-    if (!active && id) expandedScroll.current = scrollTop;
     flushSync(() => { setActive(id); setLive(false); });
-    grid.current.scrollTop = id ? scrollTop : expandedScroll.current;
-    if (id && !active) {
-      const tile = document.getElementById(`project-${id}`);
-      if (tile) grid.current.scrollTop = tile.offsetTop - grid.current.offsetTop;
-    }
     if (id) {
       stage.current.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
       stage.current.scrollIntoView({ behavior: "instant", block: "start" });
-      const body = stage.current.querySelector(".project-showcase__body");
-      if (body) body.scrollTop = 0;
     } else if (previous) {
-      document.querySelector<HTMLButtonElement>(`#project-${previous} .project-row__toggle`)?.focus({ preventScroll: true });
+      document.querySelector<HTMLButtonElement>(`#project-${previous} .project-row__toggle`)?.focus();
     }
     const target = id ? stage.current.querySelector("img") : document.querySelector(`#project-${previous} img`);
     const finish = () => window.dispatchEvent(new Event("portfolio:layout"));
@@ -104,7 +94,7 @@ export default function Work() {
               <h3 tabIndex={-1}>{project.name}</h3>
               <button type="button" className="project-row__close" onClick={() => select(null)} aria-label="Close showcase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg><span>Close</span><kbd>Esc</kbd></button>
             </div>
-            <div className="project-showcase__body" data-lenis-prevent>
+            <div className="project-showcase__body" >
               <div className="project-showcase__media">
                 <div className="project-row__surface" onPointerMove={tilt} onPointerLeave={event => { event.currentTarget.style.setProperty("--rx", "0deg"); event.currentTarget.style.setProperty("--ry", "0deg"); }}>
                   <ProjectImage project={project} large />
@@ -123,7 +113,7 @@ export default function Work() {
           </>}
         </div>
         <div className="project-browser__caption" hidden={!enhanced}><span>{project ? "Keep exploring" : "Select a project to explore"}</span><span>Scroll to browse<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-5-5 5 5 5-5" /></svg></span></div>
-        <div ref={grid} className="project-grid" role="region" aria-label="Browse all projects" tabIndex={enhanced ? 0 : undefined} data-lenis-prevent>
+        <div ref={grid} className="project-grid" role="region" aria-label="Browse all projects" tabIndex={enhanced ? 0 : undefined} >
           {site.projects.map(item => (
             <article className="project-row" id={`project-${item.id}`} key={item.id} data-open={active === item.id}>
               <button className="project-row__media" type="button" tabIndex={-1} aria-label={`Open ${item.name} showcase`} onClick={() => select(item.id)}><ProjectImage project={item} /><Status project={item} /></button>

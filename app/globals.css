@@ -82,8 +82,6 @@ body:has(.living-field[data-ready="true"]) .motion-control { display: inline-fle
 .project-browser__caption > span:last-child { display: flex; align-items: center; gap: 8px; }
 .project-browser__caption svg { width: 14px; height: 14px; }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 8px 12px 8px 8px; margin: -8px; align-items: stretch; scrollbar-width: thin; scrollbar-color: var(--lavender) var(--ground-deep); scrollbar-gutter: stable; overflow-anchor: none; }
-.project-index[data-enhanced="true"] .project-grid { max-height: min(700px, 76svh); overflow-y: auto; overscroll-behavior: contain; }
-.project-index[data-selected="true"] .project-grid { max-height: 280px; }
 .project-row { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 12px 12px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--ground-deep); transition: border-color .25s, background .25s; }
 .project-row:hover { border-color: #c4b4d680; }
 .project-row[data-open="true"] { border-color: var(--lavender); background: var(--surface); }
@@ -130,7 +128,7 @@ body:has(.living-field[data-ready="true"]) .motion-control { display: inline-fle
 .project-showcase__header { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 20px 28px; border-bottom: 1px solid var(--line); }
 .project-showcase__header h3 { font-size: clamp(28px, 3vw, 44px); font-weight: 450; letter-spacing: -.03em; line-height: 1.15; }
 .project-showcase__header h3:focus { outline: none; }
-.project-showcase__body { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; gap: 32px; padding: 28px; max-height: 58svh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--lavender) var(--ground-deep); }
+.project-showcase__body { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; gap: 32px; padding: 28px;  scrollbar-width: thin; scrollbar-color: var(--lavender) var(--ground-deep); }
 .project-showcase__media { min-width: 0; padding: 4px; perspective: 1200px; }
 .project-showcase__details { min-width: 0; }
 .project-showcase__teaser { margin-bottom: 16px; font-size: 19px; line-height: 1.4; letter-spacing: -.02em; }
@@ -170,8 +168,6 @@ html.lenis, html.lenis body { height: auto; }
   .work__heading h2 { font-size: 36px; }
   .work__heading > span { font-size: 11px; max-width: 130px; text-align: right; line-height: 1.5; }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .project-index[data-enhanced="true"] .project-grid { max-height: 66svh; }
-  .project-index[data-selected="true"] .project-grid { max-height: 260px; }
   .project-index[data-selected="true"] .project-row { grid-template-columns: minmax(0, 1fr); grid-template-areas: "media" "heading" "actions"; gap: 8px; padding: 8px; }
   .project-index[data-selected="true"] .project-row h3 { font-size: 16px; }
   .project-index[data-selected="true"] .project-row__toggle { gap: 4px; }
@@ -191,7 +187,7 @@ html.lenis, html.lenis body { height: auto; }
   .project-showcase__header h3 { font-size: 26px; }
   .project-row__close span, .project-row__close kbd { display: none; }
   .project-row__close { min-width: 44px; justify-content: center; }
-  .project-showcase__body { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 16px; max-height: 57svh; }
+  .project-showcase__body { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 16px; }
   .project-showcase__media { padding: 0; }
   .project-showcase__teaser { font-size: 18px; }
   .project-browser__caption { font-size: 10px; gap: 8px; }
@@ -210,3 +206,13 @@ html.lenis, html.lenis body { height: auto; }
   .motion-control { display: none !important; }
   .project-row__surface { transform: none !important; }
 }
+
+/* The project gallery follows the page scroll rather than trapping it. */
+.project-index[data-selected="false"] .project-row:first-child { grid-column: span 2; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .project-row { animation: project-drift linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+    @keyframes project-drift { from { opacity: .45; transform: translateY(36px); } to { opacity: 1; transform: translateY(0); } }
+  }
+}
+@media (max-width: 760px) { .project-index[data-selected="false"] .project-row:first-child { grid-column: span 2; } }

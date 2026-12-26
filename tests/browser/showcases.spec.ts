@@ -1,30 +1,17 @@
 import { test, expect } from "@playwright/test";
 
-test("project browser keeps a bounded grid below the selected showcase", async ({ page }) => {
+test("projects use the page scroll and the first project is featured", async ({ page }) => {
   await page.goto("/");
   const grid = page.getByRole("region", { name: "Browse all projects" });
   await expect(grid).toBeVisible();
-  expect(await grid.evaluate(element => element.scrollHeight > element.clientHeight)).toBe(true);
-  const cards = page.locator(".project-row");
-  const firstBounds = await cards.nth(0).boundingBox();
-  const secondBounds = await cards.nth(1).boundingBox();
-  expect(secondBounds!.y).toBeCloseTo(firstBounds!.y, 0);
-  expect(secondBounds!.x).toBeGreaterThan(firstBounds!.x);
-  await page.locator("#project-readhelp .project-row__toggle").click();
-  const showcase = page.getByRole("region", { name: "ReadHelp showcase" });
-  await expect(showcase).toBeVisible();
-  await expect(showcase.locator(".project-row__summary")).toBeVisible();
-  await page.waitForTimeout(900);
-  const showcaseBounds = await showcase.boundingBox();
-  const gridBounds = await grid.boundingBox();
-  expect(gridBounds!.y).toBeGreaterThanOrEqual(showcaseBounds!.y + showcaseBounds!.height);
-  await expect(page.locator("#project-readhelp .project-row__toggle")).toBeInViewport();
-  expect((await showcase.locator("img").boundingBox())!.width).toBeGreaterThan(firstBounds!.width);
-  await grid.evaluate(element => { element.scrollTop = element.scrollHeight; });
-  await expect(page.locator("#project-prepify")).toBeInViewport();
+  expect(await grid.evaluate(element => getComputedStyle(element).overflowY)).toBe("visible");
+  const first = page.locator("#project-readhelp");
+  const second = page.locator("#project-ab-analyze");
+  expect((await first.boundingBox())!.width).toBeGreaterThan((await second.boundingBox())!.width);
+  await page.locator("#project-prepify").scrollIntoViewIfNeeded();
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
   await page.locator("#project-prepify .project-row__toggle").click();
   await expect(page.getByRole("region", { name: "Prepify showcase" })).toBeVisible();
-  expect(await grid.evaluate(element => element.scrollTop)).toBeGreaterThan(0);
 });
 
 test("desktop: all projects open, close, retain links and keyboard focus", async ({ page }) => {
@@ -141,22 +128,12 @@ test("living background moves at rest and can be paused", async ({ page }) => {
   expect((await canvas.screenshot()).equals(paused)).toBe(true);
 });
 
-test("closing a showcase leaves the scrollable grid and its focus intact", async ({ page }) => {
+test("closing a showcase restores focus to the project", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator(".project-index")).toHaveAttribute("data-enhanced", "true");
-  const grid = page.locator(".project-grid");
-  await grid.evaluate(element => { element.scrollTop = 500; });
   const toggle = page.locator("#project-partycam .project-row__toggle");
-  await toggle.focus();
-  const position = await grid.evaluate(element => element.scrollTop);
-  await page.keyboard.press("Enter");
-  await page.waitForTimeout(900);
-  await expect(toggle).toBeInViewport();
+  await toggle.click();
+  await expect(page.locator("#project-showcase")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(toggle).toBeFocused();
   await expect(page.locator("#project-showcase")).toBeHidden();
-  expect(await grid.evaluate(element => element.scrollTop)).toBe(position);
-  await grid.focus();
-  await page.keyboard.press("Home");
-  await expect.poll(() => grid.evaluate(element => element.scrollTop)).toBe(0);
 });

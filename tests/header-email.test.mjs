@@ -16,8 +16,9 @@ test("the exported header exposes three labeled icon links and the supplied port
 });
 
 test("projects are shown only in the project collection", () => {
-  const hero = html.match(/<section class="hero page-frame".*?<\/section>/s)?.[0] ?? "";
-  assert.doesNotMatch(hero, /ReadHelp|hero-preview/);
+  const intro = html.match(/<section class="introduction page-frame".*?<\/section>/s)?.[0];
+  assert.ok(intro);
+  assert.doesNotMatch(intro, /ReadHelp|hero-preview/);
   assert.match(html, /data-flow="left-to-right"/);
   assert.match(html, /href="\/icon\.png\?/);
 });

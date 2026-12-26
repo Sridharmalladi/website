@@ -34,6 +34,8 @@ test("desktop: all projects open, close, retain links and keyboard focus", async
     await expect(showcase.locator("h3")).toBeFocused();
     await expect(showcase.locator(".project-row__summary")).toBeVisible();
     await expect(row.locator(".project-row__cta")).toHaveAttribute("href", /^https:/);
+    await expect(showcase.locator("h3")).toBeInViewport();
+    await expect(showcase.locator(".project-row__summary")).toBeInViewport();
     await page.waitForTimeout(1000);
     if (index === 0 || index === 2) {
       await showcase.screenshot({ path: `.impeccable/review/dark/expanded-${index}.png` });
@@ -81,6 +83,7 @@ test("touch: compact and expanded layouts remain usable at 390px", async ({ brow
   await first.locator(".project-row__toggle").tap();
   await page.waitForTimeout(1100);
   const showcase = page.locator("#project-showcase");
+  await expect(showcase.locator("h3")).toBeInViewport();
   await showcase.screenshot({ path: ".impeccable/review/dark/mobile-expanded.png" });
   await expect(showcase.locator(".project-row__summary")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -136,4 +139,18 @@ test("closing a showcase restores focus to the project", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(toggle).toBeFocused();
   await expect(page.locator("#project-showcase")).toBeHidden();
+});
+
+ test("selecting a project during wheel scrolling brings its insights to the top", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".project-index")).toHaveAttribute("data-enhanced", "true");
+  await page.mouse.move(700, 450);
+  await page.mouse.wheel(0, 2600);
+  await page.waitForTimeout(120);
+  await page.locator("#project-prepify .project-row__toggle").evaluate(element => (element as HTMLButtonElement).click());
+  await expect(page.locator("#project-showcase h3")).toHaveText("Prepify");
+  await expect.poll(async () => Math.round((await page.locator("#project-showcase").boundingBox())!.y)).toBe(24);
+  await expect(page.locator("#project-showcase .project-row__summary")).toBeInViewport();
+  await page.waitForTimeout(600);
+  expect(Math.round((await page.locator("#project-showcase").boundingBox())!.y)).toBe(24);
 });

@@ -60,7 +60,10 @@ export default function Work() {
     flushSync(() => { setActive(id); setLive(false); });
     if (id) {
       stage.current.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
-      stage.current.scrollIntoView({ behavior: "instant", block: "start" });
+      const scrollRequest = new CustomEvent("portfolio:scroll-to-project", { detail: stage.current, cancelable: true });
+      if (window.dispatchEvent(scrollRequest)) {
+        stage.current.scrollIntoView({ behavior: reduced ? "instant" : "smooth", block: "start" });
+      }
     } else if (previous) {
       document.querySelector<HTMLButtonElement>(`#project-${previous} .project-row__toggle`)?.focus();
     }

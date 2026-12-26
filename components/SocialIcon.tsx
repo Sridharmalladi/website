@@ -6,5 +6,12 @@ const paths = {
 };
 
 export default function SocialIcon({ name }: { name: keyof typeof paths }) {
-  return <svg className="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={paths[name]} /></svg>;
+  if (name === "gmail") return <svg className="social-icon" data-brand="gmail" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path fill="#4285f4" d="M2 6v13h4V9Z" />
+    <path fill="#34a853" d="M18 9v10h4V6Z" />
+    <path fill="#ea4335" d="m2 6 4-2 6 4.5L18 4l4 2-10 7.5Z" />
+    <path fill="#c5221f" d="M2 6v4l4 3V4L4.4 2.8A1.5 1.5 0 0 0 2 4Z" />
+    <path fill="#fbbc04" d="M18 4v9l4-3V4a1.5 1.5 0 0 0-2.4-1.2Z" />
+  </svg>;
+  return <svg className="social-icon" data-brand={name} viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill={name === "linkedin" ? "#3699ed" : "#bc94f7"} d={paths[name]} /></svg>;
 }

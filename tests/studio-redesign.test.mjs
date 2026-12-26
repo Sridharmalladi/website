@@ -10,8 +10,9 @@ const css = readdirSync(cssDirectory)
   .map(file => readFileSync(new URL(file, cssDirectory), "utf8"))
   .join("\n");
 
-test("the first viewport has a semantic hero and a static living-field fallback", () => {
-  assert.match(html, /<section[^>]+class="[^"]*hero[^"]*"/);
+test("the first viewport has a concise introduction and a static living-field fallback", () => {
+  assert.match(html, /Building AI tools and ML models, backed by 3\+ years in data science/);
+  assert.doesNotMatch(html, /Things I’ve built|Let’s build something useful|Texas time/);
   assert.match(html, /data-living-fallback/);
   assert.match(html, /data-living-canvas/);
 });

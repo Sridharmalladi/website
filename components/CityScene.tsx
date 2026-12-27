@@ -25,6 +25,24 @@ export default function CityScene({ paused }: { paused: boolean }) {
         const object = new T.Mesh(geometry, materials.get(color)); object.position.set(x, y, z); scene.add(object); return object;
       };
       const box = (w:number,h:number,d:number,c:number,x:number,y:number,z:number) => mesh(new T.BoxGeometry(w,h,d),c,x,y,z);
+      const tileMaterial = new T.LineBasicMaterial({ color: 0x87918b, transparent: true, opacity: .4 });
+      const roof = (x:number,y:number,z:number,scale=1) => {
+        const vertices:number[]=[], indices:number[]=[], lines:number[]=[];
+        const height=(t:number)=>1.1-1.5*Math.abs(t)+.65*Math.pow(t,4);
+        for(let a=0;a<=16;a++) for(let b=0;b<=16;b++) {
+          const u=a/16*2-1,v=b/16*2-1;
+          vertices.push(u*2.6*scale,(height(v)+Math.pow(Math.abs(u),6)*.18)*scale,v*2.25*scale);
+          if(a<16 && b<16) {const n=a*17+b;indices.push(n,n+1,n+17,n+1,n+18,n+17);}
+        }
+        const geo=new T.BufferGeometry();geo.setAttribute("position",new T.Float32BufferAttribute(vertices,3));geo.setIndex(indices);geo.computeVertexNormals();
+        mesh(geo,0x45515a,x,y,z).material!.side=T.DoubleSide;
+        for(let a=0;a<=16;a++) for(let b=0;b<16;b++) {
+          for(const n of [a*17+b,a*17+b+1]) lines.push(vertices[n*3],vertices[n*3+1]+.025,vertices[n*3+2]);
+        }
+        const ribs=new T.BufferGeometry();ribs.setAttribute("position",new T.Float32BufferAttribute(lines,3));
+        const tiles=new T.LineSegments(ribs,tileMaterial);tiles.position.set(x,y,z);scene.add(tiles);
+        box(5.3*scale,.14*scale,.17*scale,0x67747a,x,y+1.12*scale,z);
+      };
       box(600,.5,600,0x485951,0,-.5,0);
       for (let i=0;i<32;i++) {
         const angle=i/32*Math.PI*2, radius=65+(i%5)*12;
@@ -34,19 +52,39 @@ export default function CityScene({ paused }: { paused: boolean }) {
       box(4,.08,600,0x62858d,0,-.18,0);
       for (let row=-3;row<=3;row++) {
         box(180,.06,1.8,0x777370,0,-.15,row*8);
-        if (row%2===0) { box(5,.25,2,0xa46c60,0,.1,row*8); for(const side of [-1,1]) box(5,.5,.1,0x633e42,0,.45,row*8+side*.9); }
+        if (row%2===0) {
+          for(let step=0;step<12;step++) {
+            const bx=-2.75+step*.5, rise=Math.sin(step/11*Math.PI)*.65;
+            box(.52,.25,2,0x9a8d7e,bx,rise,row*8);
+            for(const side of [-1,1]) box(.12,.65,.12,0x674c43,bx,rise+.4,row*8+side*.9);
+          }
+        }
         for (let col=-3;col<=3;col++) {
           if(col===0) continue;
-          const x=col*7, z=row*8+3.8, h=1.8+((row+col+8)%3)*.65;
-          box(4,h,3.4,0xb3a59d,x,h/2,z);
-          const roof=mesh(new T.ConeGeometry(3.5,1.4,4),0x455360,x,h+.5,z);roof.rotation.y=Math.PI/4;roof.scale.z=.85;
-          for(let w=-1;w<=1;w++) box(.5,.7,.04,0xe5b877,x+w,h*.55,z+1.73);
+          const x=col*7+Math.sin(row*9+col)*.5, z=row*8+3.8, h=1.8+((row+col+8)%3)*.65;
+          box(4,h,3.4,[0xb3a59d,0x9b9c8d,0xc1ad94][(row+col+9)%3],x,h/2,z);
+          box(4.4,.28,3.8,0x707b79,x,.05,z);
+          for(const side of [-1,1]) box(.14,h,.14,0x604c40,x+side*1.9,h/2,z+1.75);
+          box(4,.16,.13,0x604c40,x,h*.75,z+1.75);
+          roof(x,h,z);
+          mesh(new T.SphereGeometry(.19,8,8),0xf4b56e,x+1.7,1.25,z+2.1);
+          box(.06,.7,.06,0x604c40,x+1.7,1.65,z+2.1);
+          for(let w=-1;w<=1;w++) {
+            box(.65,.85,.04,0xe5b877,x+w,h*.5,z+1.73);
+            for(let bar=-1;bar<=1;bar++) box(.035,.85,.05,0x604c40,x+w+bar*.2,h*.5,z+1.77);
+          }
           box(.55,1.3,.08,0x614943,x,.65,z+1.75);
           const tx=x+2.4,tz=z-2.8;
           mesh(new T.CylinderGeometry(.09,.16,1.8,5),0x795d63,tx,.9,tz);
-          for(let k=0;k<3;k++) mesh(new T.IcosahedronGeometry(.8+(k%2)*.25,0),k%2?0xcb9cae:0xe4b5c2,tx+Math.sin(k*3)*.6,1.8+k*.3,tz+Math.cos(k*3)*.5);
+          for(let k=0;k<3;k++) mesh(new T.IcosahedronGeometry(.8+(k%2)*.25,1),k%2?0xcb9cae:0xe4b5c2,tx+Math.sin(k*3)*.6,1.8+k*.3,tz+Math.cos(k*3)*.5);
         }
       }
+      for(let tier=0;tier<4;tier++) {
+        const scale=1.5-tier*.24;
+        box(3.6*scale,1.7,3*scale,0x8e6656,-11,1.2+tier*2.15,-24);
+        roof(-11,2+tier*2.15,-24,scale);
+      }
+      mesh(new T.ConeGeometry(.2,2,8),0xc2a46e,-11,10,-24);
       // A small torii at the canal's edge.
       for(const x of [3,5]) box(.2,3,.2,0xb95750,x,1.5,-5);
       box(3.2,.25,.35,0xb95750,4,2.8,-5);box(3.6,.22,.45,0x4d454c,4,3.2,-5);
@@ -62,7 +100,7 @@ export default function CityScene({ paused }: { paused: boolean }) {
       const resize=()=>{renderer.setSize(innerWidth,innerHeight,false);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();};
       const visibility=()=>{cancelAnimationFrame(frame);if(!document.hidden){last=performance.now();frame=requestAnimationFrame(render);}};
       resize();visibility();window.addEventListener("resize",resize);document.addEventListener("visibilitychange",visibility);
-      cleanup=()=>{cancelAnimationFrame(frame);window.removeEventListener("resize",resize);document.removeEventListener("visibilitychange",visibility);scene.traverse(o=>{if(o instanceof T.Mesh)o.geometry.dispose();});materials.forEach(m=>m.dispose());renderer.dispose();};
+      cleanup=()=>{cancelAnimationFrame(frame);window.removeEventListener("resize",resize);document.removeEventListener("visibilitychange",visibility);scene.traverse(o=>{if(o instanceof T.Mesh)o.geometry.dispose();});scene.traverse(o=>{if(o instanceof T.LineSegments)o.geometry.dispose();});tileMaterial.dispose();materials.forEach(m=>m.dispose());renderer.dispose();};
     });
     return()=>{disposed=true;cleanup();};
   }, []);

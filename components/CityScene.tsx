@@ -5,7 +5,8 @@ import { useEffect, useRef } from "react";
 export default function CityScene({ paused }: { paused: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const pause = useRef(paused);
-  useEffect(() => { pause.current = paused; }, [paused]);
+  const wake = useRef<(() => void) | null>(null);
+  useEffect(() => { pause.current = paused; wake.current?.(); }, [paused]);
   useEffect(() => {
     let disposed = false;
     let cleanup = () => {};
@@ -13,16 +14,25 @@ export default function CityScene({ paused }: { paused: boolean }) {
       if (disposed || !canvas.current) return;
       let renderer: InstanceType<typeof T.WebGLRenderer>;
       try { renderer = new T.WebGLRenderer({ canvas: canvas.current, antialias: true, alpha: true }); } catch { return; }
+      renderer.toneMapping = T.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.25;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = T.PCFSoftShadowMap;
+      renderer.shadowMap.autoUpdate = false;
+      renderer.shadowMap.needsUpdate = true;
       const scene = new T.Scene();
       scene.background = new T.Color(0x697c84);
       scene.fog = new T.FogExp2(0x697c84, .009);
       const camera = new T.PerspectiveCamera(48, 1, .1, 400);
       scene.add(new T.HemisphereLight(0xe9c8e1, 0x33404b, 2.4));
       const sun = new T.DirectionalLight(0xffcfab, 3); sun.position.set(-15, 30, 20); scene.add(sun);
+      sun.castShadow = true; sun.shadow.mapSize.set(1024,1024);
+      Object.assign(sun.shadow.camera, { left:-45, right:45, top:45, bottom:-45, near:.1, far:120 });
+      sun.shadow.normalBias = .08;
       const materials = new Map<number, InstanceType<typeof T.MeshStandardMaterial>>();
       const mesh = (geometry: BufferGeometry, color: number, x: number, y: number, z: number) => {
         if (!materials.has(color)) materials.set(color, new T.MeshStandardMaterial({ color, roughness: .85, flatShading: true }));
-        const object = new T.Mesh(geometry, materials.get(color)); object.position.set(x, y, z); scene.add(object); return object;
+        const object = new T.Mesh(geometry, materials.get(color)); object.position.set(x, y, z); object.castShadow = true; object.receiveShadow = true; scene.add(object); return object;
       };
       const box = (w:number,h:number,d:number,c:number,x:number,y:number,z:number) => mesh(new T.BoxGeometry(w,h,d),c,x,y,z);
       const tileMaterial = new T.LineBasicMaterial({ color: 0x87918b, transparent: true, opacity: .4 });
@@ -88,6 +98,10 @@ export default function CityScene({ paused }: { paused: boolean }) {
       // A small torii at the canal's edge.
       for(const x of [3,5]) box(.2,3,.2,0xb95750,x,1.5,-5);
       box(3.2,.25,.35,0xb95750,4,2.8,-5);box(3.6,.22,.45,0x4d454c,4,3.2,-5);
+      for(const color of [0xe5b877,0xf4b56e]) {
+        const material=materials.get(color); if(material) {material.emissive.set(color);material.emissiveIntensity=.45;}
+      }
+      const water=materials.get(0x62858d);if(water){water.roughness=.22;water.metalness=.35;}
       const reduce=matchMedia("(prefers-reduced-motion: reduce)");
       let frame=0,time=0,last=0;
       const render=(now:number) => {
@@ -95,12 +109,14 @@ export default function CityScene({ paused }: { paused: boolean }) {
         last=now;
         camera.position.set(18+Math.sin(time*.035)*2,21,25+Math.cos(time*.035)*2);
         camera.lookAt(0,0,0);renderer.render(scene,camera);
-        frame=requestAnimationFrame(render);
+        if(!pause.current && !reduce.matches && !document.hidden) frame=requestAnimationFrame(render);
       };
-      const resize=()=>{renderer.setSize(innerWidth,innerHeight,false);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();};
+      const resize=()=>{renderer.setSize(innerWidth,innerHeight,false);renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1:1.5));camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();};
       const visibility=()=>{cancelAnimationFrame(frame);if(!document.hidden){last=performance.now();frame=requestAnimationFrame(render);}};
-      resize();visibility();window.addEventListener("resize",resize);document.addEventListener("visibilitychange",visibility);
-      cleanup=()=>{cancelAnimationFrame(frame);window.removeEventListener("resize",resize);document.removeEventListener("visibilitychange",visibility);scene.traverse(o=>{if(o instanceof T.Mesh)o.geometry.dispose();});scene.traverse(o=>{if(o instanceof T.LineSegments)o.geometry.dispose();});tileMaterial.dispose();materials.forEach(m=>m.dispose());renderer.dispose();};
+      const refresh=()=>{resize();visibility();};
+      wake.current=visibility;
+      resize();visibility();window.addEventListener("resize",refresh);document.addEventListener("visibilitychange",visibility);reduce.addEventListener("change",visibility);
+      cleanup=()=>{cancelAnimationFrame(frame);wake.current=null;window.removeEventListener("resize",refresh);reduce.removeEventListener("change",visibility);document.removeEventListener("visibilitychange",visibility);scene.traverse(o=>{if(o instanceof T.Mesh)o.geometry.dispose();});scene.traverse(o=>{if(o instanceof T.LineSegments)o.geometry.dispose();});tileMaterial.dispose();materials.forEach(m=>m.dispose());renderer.dispose();};
     });
     return()=>{disposed=true;cleanup();};
   }, []);

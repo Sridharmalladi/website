@@ -154,3 +154,15 @@ test("closing a showcase restores focus to the project", async ({ page }) => {
   await page.waitForTimeout(600);
   expect(Math.round((await page.locator("#project-showcase").boundingBox())!.y)).toBe(24);
 });
+
+test("city canvas fills desktop and portrait viewports", async ({ page }) => {
+  await page.goto("/");
+  for(const size of [{width:1440,height:900},{width:390,height:844}]) {
+    await page.setViewportSize(size);
+    const city=page.locator(".city-scene");
+    await expect(city).toBeVisible();
+    const bounds=await city.boundingBox();
+    expect(bounds).toEqual({x:0,y:0,...size});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  }
+});

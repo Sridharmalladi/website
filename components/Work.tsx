@@ -119,7 +119,7 @@ export default function Work() {
         <div ref={grid} className="project-grid" role="region" aria-label="Browse all projects" tabIndex={enhanced ? 0 : undefined} >
           {site.projects.map(item => (
             <article className="project-row" id={`project-${item.id}`} key={item.id} data-open={active === item.id}>
-              <button className="project-row__media" type="button" tabIndex={-1} aria-label={`Open ${item.name} showcase`} onClick={() => select(item.id)}><ProjectImage project={item} /><Status project={item} /></button>
+              <button className="project-row__media" type="button" tabIndex={-1} aria-label={`Open ${item.name} showcase`} onClick={() => select(item.id)}><span className="project-mark" aria-hidden="true">{item.name.replace(/[^A-Z]/g, "").slice(0, 2) || item.name.slice(0, 2).toUpperCase()}</span><Status project={item} /></button>
               <div className="project-row__heading">
                 <h3><button className="project-row__toggle" type="button" aria-expanded={active === item.id} aria-controls={enhanced ? "project-showcase" : `details-${item.id}`} onClick={() => select(active === item.id ? null : item.id)}>{item.name}<span className="project-row__toggle-icon" aria-hidden="true"><Arrow /></span><span className="sr-only">{active === item.id ? ", close showcase" : ", open showcase"}</span></button></h3>
                 <p className="project-row__teaser">{item.teaser}</p>

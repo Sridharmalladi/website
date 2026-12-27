@@ -1,13 +1,13 @@
 import { test, expect } from "@playwright/test";
 
-test("projects use the page scroll and the first project is featured", async ({ page }) => {
+test("projects use the page scroll and a compact grid", async ({ page }) => {
   await page.goto("/");
   const grid = page.getByRole("region", { name: "Browse all projects" });
   await expect(grid).toBeVisible();
   expect(await grid.evaluate(element => getComputedStyle(element).overflowY)).toBe("visible");
   const first = page.locator("#project-readhelp");
   const second = page.locator("#project-ab-analyze");
-  expect((await first.boundingBox())!.width).toBeGreaterThan((await second.boundingBox())!.width);
+  expect((await first.boundingBox())!.width).toBeCloseTo((await second.boundingBox())!.width, 0);
   await page.locator("#project-prepify").scrollIntoViewIfNeeded();
   expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
   await page.locator("#project-prepify .project-row__toggle").click();

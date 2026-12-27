@@ -25,7 +25,7 @@ export default function Portfolio() {
         </header>
         <main id="main" tabIndex={-1}>
           <section className="introduction page-frame" aria-labelledby="intro-title">
-            <h1 id="intro-title">Building AI tools and ML models, backed by 3+ years in data science.</h1>
+            <h1 id="intro-title">Data Scientist with 3+ years of experience building AI tools and machine learning models.</h1>
           </section>
           <Work />
 

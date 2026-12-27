@@ -1,5 +1,6 @@
 "use client";
 
+import CityScene from "./CityScene";
 import { useEffect, useRef, useState } from "react";
 
 export default function LivingField() {
@@ -108,6 +109,7 @@ export default function LivingField() {
 
   return (
     <>
+      <CityScene paused={paused} />
       <div ref={root} className="living-field" aria-hidden="true" data-ready="false" data-flow="left-to-right">
         <div className="living-field__still" data-living-fallback>{Array.from({ length: 10 }, (_, index) => <i key={index} />)}</div>
         <canvas ref={canvas} className="living-field__canvas" data-living-canvas />

@@ -11,7 +11,7 @@ const css = readdirSync(cssDirectory)
   .join("\n");
 
 test("the first viewport has a concise introduction and a static living-field fallback", () => {
-  assert.match(html, /Building AI tools and ML models, backed by 3\+ years in data science/);
+  assert.match(html, /Data Scientist with 3\+ years of experience building AI tools and machine learning models/);
   assert.doesNotMatch(html, /Things I’ve built|Let’s build something useful|Texas time/);
   assert.match(html, /data-living-fallback/);
   assert.match(html, /data-living-canvas/);

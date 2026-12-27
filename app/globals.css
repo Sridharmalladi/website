@@ -269,3 +269,16 @@ html.lenis, html.lenis body { height: auto; }
 @media(max-width:760px) { .project-grid, .project-index[data-selected="true"] .project-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } .project-index[data-selected="false"] .project-row, .project-index[data-selected="false"] .project-row:first-child, .project-index[data-selected="true"] .project-row { padding:14px; } }
 
 .living-field::after { background:none; }
+
+/* Open project shelves let the city remain visible between previews. */
+.project-grid, .project-index[data-selected="true"] .project-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:64px clamp(32px,5vw,80px); }
+.project-index[data-selected="false"] .project-row, .project-index[data-selected="false"] .project-row:first-child, .project-index[data-selected="true"] .project-row { padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
+.project-index[data-selected="false"] .project-row__media, .project-index[data-selected="false"] .project-row:first-child .project-row__media, .project-row__media { width:100%; height:auto; aspect-ratio:1.6; border:0; border-radius:6px; overflow:hidden; background:#202631; box-shadow:0 12px 32px #10152250; }
+.project-row__heading, .project-row__tags, .project-row__actions { text-shadow:0 1px 4px #111922,0 2px 12px #111922; }
+.project-row__teaser { color:#f1eee7; }
+.project-row__tags { color:#e4d4f5; }
+.project-row__cta { font-size:13px; }
+.project-index[data-selected="true"] .project-row__teaser, .project-index[data-selected="true"] .project-row__tags { display:block; }
+.project-index[data-selected="true"] .project-row h3 { font-size:20px; }
+@media(max-width:1000px) { .project-grid, .project-index[data-selected="true"] .project-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:48px 32px; } }
+@media(max-width:600px) { .project-grid, .project-index[data-selected="true"] .project-grid { grid-template-columns:minmax(0,1fr); gap:44px; } }

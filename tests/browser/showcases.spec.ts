@@ -7,6 +7,9 @@ test("projects use the page scroll and a compact grid", async ({ page }) => {
   expect(await grid.evaluate(element => getComputedStyle(element).overflowY)).toBe("visible");
   const first = page.locator("#project-readhelp");
   const second = page.locator("#project-ab-analyze");
+  expect(await grid.evaluate(element => getComputedStyle(element).gridTemplateColumns.split(" ").length)).toBe(3);
+  expect(await first.evaluate(element => getComputedStyle(element).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
+  await expect(first.locator("img")).toHaveAttribute("alt", /ReadHelp/);
   expect((await first.boundingBox())!.width).toBeCloseTo((await second.boundingBox())!.width, 0);
   await page.locator("#project-prepify").scrollIntoViewIfNeeded();
   expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);

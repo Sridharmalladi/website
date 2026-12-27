@@ -16,7 +16,7 @@ function Arrow() {
 }
 
 function ProjectImage({ project, large = false }: { project: Project; large?: boolean }) {
-  return <Image src={large && project.featured ? `/shots/${project.id}-1440.webp` : project.shot} alt={project.alt} width={720} height={450} loading="lazy" sizes={large ? "(max-width: 760px) 90vw, 60vw" : "(max-width: 760px) 90vw, 50vw"} data-flip-id={`preview-${project.id}`} />;
+  return <Image src={large && project.featured ? `/shots/${project.id}-1440.webp` : project.shot} alt={project.alt} width={720} height={450} loading="lazy" sizes={large ? "(max-width: 760px) 90vw, 60vw" : "(max-width: 760px) 90vw, 30vw"} data-flip-id={`preview-${project.id}`} />;
 }
 
 function Status({ project }: { project: Project }) {
@@ -119,7 +119,7 @@ export default function Work() {
         <div ref={grid} className="project-grid" role="region" aria-label="Browse all projects" tabIndex={enhanced ? 0 : undefined} >
           {site.projects.map(item => (
             <article className="project-row" id={`project-${item.id}`} key={item.id} data-open={active === item.id}>
-              <button className="project-row__media" type="button" tabIndex={-1} aria-label={`Open ${item.name} showcase`} onClick={() => select(item.id)}><span className="project-mark" aria-hidden="true">{item.name.replace(/[^A-Z]/g, "").slice(0, 2) || item.name.slice(0, 2).toUpperCase()}</span><Status project={item} /></button>
+              <button className="project-row__media" type="button" tabIndex={-1} aria-label={`Open ${item.name} showcase`} onClick={() => select(item.id)}><ProjectImage project={item} /><Status project={item} /></button>
               <div className="project-row__heading">
                 <h3><button className="project-row__toggle" type="button" aria-expanded={active === item.id} aria-controls={enhanced ? "project-showcase" : `details-${item.id}`} onClick={() => select(active === item.id ? null : item.id)}>{item.name}<span className="project-row__toggle-icon" aria-hidden="true"><Arrow /></span><span className="sr-only">{active === item.id ? ", close showcase" : ", open showcase"}</span></button></h3>
                 <p className="project-row__teaser">{item.teaser}</p>

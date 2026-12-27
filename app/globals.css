@@ -282,3 +282,11 @@ html.lenis, html.lenis body { height: auto; }
 .project-index[data-selected="true"] .project-row h3 { font-size:20px; }
 @media(max-width:1000px) { .project-grid, .project-index[data-selected="true"] .project-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:48px 32px; } }
 @media(max-width:600px) { .project-grid, .project-index[data-selected="true"] .project-grid { grid-template-columns:minmax(0,1fr); gap:44px; } }
+
+/* Two concise caption rows, with the destination at the end. */
+.project-row .project-row__toggle { min-height:32px; }
+.project-row .project-row__toggle-icon { display:none; }
+.project-row .project-row__actions, .project-index[data-selected="true"] .project-row .project-row__actions, .project-index[data-selected="false"] .project-row:first-child .project-row__actions { display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin:4px 0 0; padding:0; }
+.project-row .project-row__actions .project-row__teaser { min-width:0; margin:0; font-size:12px; line-height:1.5; }
+.project-row .project-row__actions .project-row__cta { flex:none; min-height:36px; gap:5px; padding:8px 0; border:0; font-size:12px; }
+.project-row .project-row__actions .project-row__cta svg { width:12px; height:12px; }

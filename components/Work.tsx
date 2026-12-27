@@ -29,8 +29,14 @@ function SourceLink({ project }: { project: Project }) {
   return project.sourceHref && <a className="project-row__source detail-item" href={project.sourceHref} target="_blank" rel="noopener noreferrer">Source code<span className="sr-only"> for {project.name}, opens in a new tab</span><Arrow /></a>;
 }
 
-function ProjectLink({ project }: { project: Project }) {
-  return <a className="project-row__cta" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`${project.name}: ${project.linkLabel}, opens in a new tab`}>{project.linkLabel}<Arrow /></a>;
+function ProjectLink({ project, compact = false }: { project: Project; compact?: boolean }) {
+  const label = !compact ? project.linkLabel
+    : project.linkLabel === "Try demo" ? "Demo"
+    : project.linkLabel === "View source" ? "Source"
+    : project.linkLabel === "Download for Mac" ? "Download"
+    : project.linkLabel === "View extension" ? "Install"
+    : "Live";
+  return <a className="project-row__cta" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`${project.name}: ${project.linkLabel}, opens in a new tab`}>{label}<Arrow /></a>;
 }
 
 export default function Work() {
@@ -122,14 +128,12 @@ export default function Work() {
               <button className="project-row__media" type="button" tabIndex={-1} aria-label={`Open ${item.name} showcase`} onClick={() => select(item.id)}><ProjectImage project={item} /><Status project={item} /></button>
               <div className="project-row__heading">
                 <h3><button className="project-row__toggle" type="button" aria-expanded={active === item.id} aria-controls={enhanced ? "project-showcase" : `details-${item.id}`} onClick={() => select(active === item.id ? null : item.id)}>{item.name}<span className="project-row__toggle-icon" aria-hidden="true"><Arrow /></span><span className="sr-only">{active === item.id ? ", close showcase" : ", open showcase"}</span></button></h3>
-                <p className="project-row__teaser">{item.teaser}</p>
               </div>
-              <span className="project-row__tags">{item.tags.join(" / ")}</span>
               <div className="project-row__details" id={`details-${item.id}`} hidden={enhanced}>
                 <p className="project-row__summary detail-item">{item.summary}</p>
                 <SourceLink project={item} />
               </div>
-              <div className="project-row__actions"><ProjectLink project={item} /></div>
+              <div className="project-row__actions"><p className="project-row__teaser">{item.teaser}</p><ProjectLink project={item} compact /></div>
             </article>
           ))}
         </div>

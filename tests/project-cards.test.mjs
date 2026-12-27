@@ -30,7 +30,7 @@ test("every project shows its primary action without requiring hover", () => {
 test("Focado offers the released DMG as its primary action", () => {
   assert.match(
     html,
-    /href="https:\/\/github\.com\/Sridharmalladi\/focado\/releases\/latest\/download\/Focado\.dmg"[^>]*>.*?Download for Mac/s,
+    /href="https:\/\/github\.com\/Sridharmalladi\/focado\/releases\/latest\/download\/Focado\.dmg"[^>]*>Download</s,
   );
   assert.match(html, /href="https:\/\/github\.com\/Sridharmalladi\/focado"[^>]*>Source code/);
 });
@@ -44,7 +44,7 @@ test("ReadHelp opens its hosted demo without exposing the private repository", (
   const card = html.slice(articleStart, articleEnd + "</article>".length);
 
   assert.match(card, /href="https:\/\/sridharmalladi\.online\/readhelp\/\?demo=1"/);
-  assert.match(card, /Try demo/);
+  assert.match(card, />Demo</);
   assert.doesNotMatch(card, /github\.com\/Sridharmalladi\/readhelp/);
 });
 
@@ -63,7 +63,7 @@ test("Experiment Verdict links to the hosted interactive demo", () => {
   const card = html.slice(articleStart, articleEnd + "</article>".length);
 
   assert.match(card, /href="https:\/\/sridharmalladi\.online\/ab-analyze\/"/);
-  assert.match(card, /Try demo/);
+  assert.match(card, />Demo</);
 });
 
 test("HungerHeal does not advertise a sleeping deployment as live", () => {

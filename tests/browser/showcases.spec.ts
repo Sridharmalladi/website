@@ -169,3 +169,16 @@ test("city canvas fills desktop and portrait viewports", async ({ page }) => {
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   }
 });
+
+test("the rendered city stops moving when background is paused", async ({ page }) => {
+  await page.goto("/");
+  const city=page.locator(".city-scene");
+  await expect(city).toHaveAttribute("data-ready","true");
+  // Let the initial petal-layer fade finish before comparing composited pixels.
+  await page.waitForTimeout(1600);
+  await page.getByRole("button",{name:"Pause background"}).click();
+  await page.waitForTimeout(150);
+  const first=await city.screenshot();
+  await page.waitForTimeout(350);
+  expect((await city.screenshot()).equals(first)).toBe(true);
+});

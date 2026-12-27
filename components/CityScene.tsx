@@ -128,13 +128,43 @@ export default function CityScene({ paused }: { paused: boolean }) {
         const material=materials.get(color); if(material) {material.emissive.set(color);material.emissiveIntensity=.45;}
       }
       const water=materials.get(0x62858d);if(water){water.roughness=.22;water.metalness=.35;}
+      // Residents stay on the paved lanes on either side of the canal.
+      const pedestrians=Array.from({length:innerWidth<760?14:28},(_,i)=>{
+        const group=new T.Group();
+        const attach=(part:InstanceType<typeof T.Mesh>)=>{part.castShadow=false;group.add(part);return part;};
+        const coat=[0xb96b66,0x51768a,0xc3a265,0x778d64,0x8f79a5][i%5];
+        attach(mesh(new T.CylinderGeometry(.14,.19,.42,7),coat,0,.62,0));
+        attach(mesh(new T.SphereGeometry(.13,8,6),0xc8a183,0,.99,0));
+        if(i%3===0) attach(mesh(new T.ConeGeometry(.27,.12,8),0xc7b17e,0,1.12,0));
+        const limbs=[-1,1].map(side=>{
+          const leg=new T.Group();leg.position.set(side*.09,.43,0);
+          const shin=attach(mesh(new T.CylinderGeometry(.045,.05,.34,5),0x3d454e,0,-.16,0));leg.add(shin);group.add(leg);
+          const arm=new T.Group();arm.position.set(side*.19,.77,0);
+          const sleeve=attach(mesh(new T.CylinderGeometry(.05,.05,.3,5),coat,0,-.13,0));arm.add(sleeve);group.add(arm);
+          return {leg,arm,side};
+        });
+        scene.add(group);return {group,limbs,phase:i*1.91,speed:.3+(i%4)*.06,lane:(i%7-3)*8+(i%2?.35:-.35),bank:i%2?1:-1};
+      });
+      const boats=Array.from({length:3},(_,i)=>{
+        const boat=mesh(new T.SphereGeometry(1,10,6),0x705448,0,-.05,i*14-20);boat.scale.set(.48,.17,1.1);boat.castShadow=false;return boat;
+      });
       const reduce=matchMedia("(prefers-reduced-motion: reduce)");
       let frame=0,time=0,last=0;
       const render=(now:number) => {
         if(!pause.current && !reduce.matches) time+=Math.min((now-last)/1000,.04);
         last=now;
         camera.position.set(18+Math.sin(time*.035)*2,21,25+Math.cos(time*.035)*2);
+        for(const person of pedestrians) {
+          const travel=(time*person.speed+person.phase)%40;
+          const forward=travel<20, distance=forward?travel:40-travel;
+          person.group.position.set(person.bank*(4+distance),-.12,person.lane);
+          person.group.rotation.y=(forward?1:-1)*person.bank*Math.PI/2;
+          person.group.position.y+=Math.abs(Math.sin(time*4+person.phase))*.025;
+          for(const limb of person.limbs) {const stride=Math.sin(time*4+person.phase)*.38*limb.side;limb.leg.rotation.x=stride;limb.arm.rotation.x=-stride;}
+        }
+        boats.forEach((boat,i)=>{boat.position.z=((time*.23+i*17)%54)-27;boat.rotation.z=Math.sin(time+i)*.025;});
         camera.lookAt(0,0,0);renderer.render(scene,camera);
+        if(canvas.current) canvas.current.dataset.ready="true";
         if(!pause.current && !reduce.matches && !document.hidden) frame=requestAnimationFrame(render);
       };
       const resize=()=>{renderer.setSize(innerWidth,innerHeight,false);renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1:1.5));camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();};

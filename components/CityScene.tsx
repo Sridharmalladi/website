@@ -14,8 +14,9 @@ export default function CityScene({ paused }: { paused: boolean }) {
       let renderer: InstanceType<typeof T.WebGLRenderer>;
       try { renderer = new T.WebGLRenderer({ canvas: canvas.current, antialias: true, alpha: true }); } catch { return; }
       const scene = new T.Scene();
-      scene.fog = new T.FogExp2(0x25272c, .018);
-      const camera = new T.PerspectiveCamera(42, 1, .1, 150);
+      scene.background = new T.Color(0x697c84);
+      scene.fog = new T.FogExp2(0x697c84, .009);
+      const camera = new T.PerspectiveCamera(48, 1, .1, 400);
       scene.add(new T.HemisphereLight(0xe9c8e1, 0x33404b, 2.4));
       const sun = new T.DirectionalLight(0xffcfab, 3); sun.position.set(-15, 30, 20); scene.add(sun);
       const materials = new Map<number, InstanceType<typeof T.MeshStandardMaterial>>();
@@ -24,10 +25,15 @@ export default function CityScene({ paused }: { paused: boolean }) {
         const object = new T.Mesh(geometry, materials.get(color)); object.position.set(x, y, z); scene.add(object); return object;
       };
       const box = (w:number,h:number,d:number,c:number,x:number,y:number,z:number) => mesh(new T.BoxGeometry(w,h,d),c,x,y,z);
-      box(65,.5,65,0x3b4544,0,-.5,0);
-      box(4,.08,65,0x62858d,0,-.18,0);
+      box(600,.5,600,0x485951,0,-.5,0);
+      for (let i=0;i<32;i++) {
+        const angle=i/32*Math.PI*2, radius=65+(i%5)*12;
+        const peak=mesh(new T.IcosahedronGeometry(1,2),i%2?0x526d65:0x607a72,Math.cos(angle)*radius,5,Math.sin(angle)*radius);
+        peak.scale.set(18+(i%3)*7,18+(i%7)*5,16+(i%4)*4);
+      }
+      box(4,.08,600,0x62858d,0,-.18,0);
       for (let row=-3;row<=3;row++) {
-        box(65,.06,1.8,0x777370,0,-.15,row*8);
+        box(180,.06,1.8,0x777370,0,-.15,row*8);
         if (row%2===0) { box(5,.25,2,0xa46c60,0,.1,row*8); for(const side of [-1,1]) box(5,.5,.1,0x633e42,0,.45,row*8+side*.9); }
         for (let col=-3;col<=3;col++) {
           if(col===0) continue;
@@ -49,7 +55,7 @@ export default function CityScene({ paused }: { paused: boolean }) {
       const render=(now:number) => {
         if(!pause.current && !reduce.matches) time+=Math.min((now-last)/1000,.04);
         last=now;
-        camera.position.set(26+Math.sin(time*.035)*3,29,32+Math.cos(time*.035)*3);
+        camera.position.set(18+Math.sin(time*.035)*2,21,25+Math.cos(time*.035)*2);
         camera.lookAt(0,0,0);renderer.render(scene,camera);
         frame=requestAnimationFrame(render);
       };

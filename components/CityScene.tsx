@@ -36,7 +36,7 @@ export default function CityScene({ paused }: { paused: boolean }) {
       };
       const box = (w:number,h:number,d:number,c:number,x:number,y:number,z:number) => mesh(new T.BoxGeometry(w,h,d),c,x,y,z);
       const tileMaterial = new T.LineBasicMaterial({ color: 0x87918b, transparent: true, opacity: .4 });
-      const roof = (x:number,y:number,z:number,scale=1) => {
+      const roof = (x:number,y:number,z:number,scale=1,color=0x45515a) => {
         const vertices:number[]=[], indices:number[]=[], lines:number[]=[];
         const height=(t:number)=>1.1-1.5*Math.abs(t)+.65*Math.pow(t,4);
         for(let a=0;a<=16;a++) for(let b=0;b<=16;b++) {
@@ -45,7 +45,7 @@ export default function CityScene({ paused }: { paused: boolean }) {
           if(a<16 && b<16) {const n=a*17+b;indices.push(n,n+1,n+17,n+1,n+18,n+17);}
         }
         const geo=new T.BufferGeometry();geo.setAttribute("position",new T.Float32BufferAttribute(vertices,3));geo.setIndex(indices);geo.computeVertexNormals();
-        mesh(geo,0x45515a,x,y,z).material!.side=T.DoubleSide;
+        mesh(geo,color,x,y,z).material!.side=T.DoubleSide;
         for(let a=0;a<=16;a++) for(let b=0;b<16;b++) {
           for(const n of [a*17+b,a*17+b+1]) lines.push(vertices[n*3],vertices[n*3+1]+.025,vertices[n*3+2]);
         }
@@ -71,12 +71,33 @@ export default function CityScene({ paused }: { paused: boolean }) {
         }
         for (let col=-3;col<=3;col++) {
           if(col===0) continue;
-          const x=col*7+Math.sin(row*9+col)*.5, z=row*8+3.8, h=1.8+((row+col+8)%3)*.65;
+          const id=(row+3)*6+(col<0?col+3:col+2);
+          const start=scene.children.length;
+          const x=col*7+Math.sin(row*9+col)*.5, z=row*8+3.8, h=1.8+((id*17)%31)/15;
           box(4,h,3.4,[0xb3a59d,0x9b9c8d,0xc1ad94][(row+col+9)%3],x,h/2,z);
           box(4.4,.28,3.8,0x707b79,x,.05,z);
           for(const side of [-1,1]) box(.14,h,.14,0x604c40,x+side*1.9,h/2,z+1.75);
           box(4,.16,.13,0x604c40,x,h*.75,z+1.75);
-          roof(x,h,z);
+          roof(x,h,z,1,[0x45515a,0x6b5951,0x53675e,0x696778,0x746351,0x39484f][id%6]);
+          const fabric=[0x93585a,0x526d7a,0xb28a58,0x647a60][id%4];
+          if(id%4===0) {
+            // Shop canopy with split fabric panels and a hanging sign.
+            for(let panel=0;panel<5;panel++) box(.7,.08,1.2,panel%2?fabric:0xc9bca4,x-1.4+panel*.7,1.7,z+2.1);
+            box(.7,.9,.12,fabric,x+2.1,1.8,z+1.9);
+          } else if(id%4===1) {
+            // Upper balcony with individual timber railings.
+            box(3.8,.16,.85,0x6e5645,x,h*.7,z+2);
+            for(let rail=0;rail<9;rail++) box(.07,.65,.07,0x6e5645,x-1.6+rail*.4,h*.7+.32,z+2.35);
+            box(3.8,.08,.08,0x6e5645,x,h*.7+.65,z+2.35);
+          } else if(id%4===2) {
+            // A side wing breaks up the rectangular house silhouette.
+            box(1.2,h*.6,2.1,0x8c8878,x+2.35,h*.3,z);
+            roof(x+2.35,h*.6,z,.5,0x65746c);
+          } else {
+            // A quiet courtyard wall and planters.
+            box(3.5,.45,.18,0x8d8b7b,x,.2,z+2.5);
+            for(const side of [-1,1]) {box(.45,.5,.45,0x8e6551,x+side*1.8,.25,z+2.5);mesh(new T.IcosahedronGeometry(.4,1),0x6c8a65,x+side*1.8,.7,z+2.5);}
+          }
           mesh(new T.SphereGeometry(.19,8,8),0xf4b56e,x+1.7,1.25,z+2.1);
           box(.06,.7,.06,0x604c40,x+1.7,1.65,z+2.1);
           for(let w=-1;w<=1;w++) {
@@ -84,6 +105,11 @@ export default function CityScene({ paused }: { paused: boolean }) {
             for(let bar=-1;bar<=1;bar++) box(.035,.85,.05,0x604c40,x+w+bar*.2,h*.5,z+1.77);
           }
           box(.55,1.3,.08,0x614943,x,.65,z+1.75);
+          const house=new T.Group();
+          const parts=scene.children.slice(start);
+          for(const part of parts) {part.position.x-=x;part.position.z-=z;house.add(part);}
+          house.position.set(x,0,z);house.scale.set(.8+(id%7)*.055,1,.84+((id*3)%7)*.035);
+          house.rotation.y=((id%5)-2)*.035;scene.add(house);
           const tx=x+2.4,tz=z-2.8;
           mesh(new T.CylinderGeometry(.09,.16,1.8,5),0x795d63,tx,.9,tz);
           for(let k=0;k<3;k++) mesh(new T.IcosahedronGeometry(.8+(k%2)*.25,1),k%2?0xcb9cae:0xe4b5c2,tx+Math.sin(k*3)*.6,1.8+k*.3,tz+Math.cos(k*3)*.5);

@@ -385,8 +385,8 @@ html.lenis, html.lenis body { height: auto; }
 .email-menu { position: relative; display: inline-flex; }
 .email-menu__trigger { display: inline-flex; align-items: center; justify-content: center; min-width: 52px; min-height: 52px; padding: 0; border: 0; background: transparent; color: inherit; }
 .email-menu__trigger .social-icon { width: 30px; height: 30px; }
-.email-menu__dropdown { position: absolute; z-index: 40; top: 58px; right: 0; display: grid; min-width: 168px; padding: 6px; border: 1px solid #ffffff2e; border-radius: 12px; background: #1e2631f5; box-shadow: 0 16px 36px #101522b8; backdrop-filter: blur(14px); }
-.email-menu__dropdown a, .email-menu__dropdown button { padding: 11px 12px; border: 0; background: transparent; color: var(--ink); text-align: left; white-space: nowrap; }
+.email-menu__dropdown { position: absolute; z-index: 40; top: 58px; left: 50%; transform: translateX(-50%); display: grid; min-width: 168px; padding: 6px; border: 1px solid #ffffff2e; border-radius: 12px; background: #1e2631f5; box-shadow: 0 16px 36px #101522b8; backdrop-filter: blur(14px); }
+.email-menu__dropdown a, .email-menu__dropdown button { padding: 11px 12px; border: 0; background: transparent; color: var(--ink); text-align: center; white-space: nowrap; }
 .email-menu__dropdown button { text-align: center; }
 .email-menu__dropdown a:hover, .email-menu__dropdown button:hover { background: #ffffff12; }
 .credentials__tooltip { right: auto; width: 290px; padding: 20px; }
@@ -394,7 +394,7 @@ html.lenis, html.lenis body { height: auto; }
 .credentials__tooltip p { display: block; margin-bottom: 12px; }
 .credentials__tooltip a { display: inline-block; }
 @media (max-width: 900px) { .credentials__tooltip { display: none; } }
-.credentials__tab { min-height: 58px; padding: 15px 25px; font-size: 16px; }
+.credentials__tab { min-height: 58px; padding: 15px 25px; border-radius: 6px; font-size: 16px; }
 .motion-control { min-height: 50px; gap: 8px; padding: 11px 16px; font-size: 12px; }
 .credentials__list a, .credentials__list button, .credentials__list .credentials__logo { min-height: 104px; border-radius: 20px; }
 .credentials__list li[data-issuer="openai"] a,.credentials__list li[data-issuer="openai"] .credentials__logo { background:#d9f6ea !important; color:#202731; }
@@ -409,5 +409,5 @@ html.lenis, html.lenis body { height: auto; }
   .credentials__tab { min-height: 54px; padding: 13px 21px; font-size: 15px; }
   .credentials__list a, .credentials__list button, .credentials__list .credentials__logo { min-height: 78px; transform: none !important; }
   .motion-control { right: 20px; bottom: 20px; }
-  .email-menu__dropdown { top: auto; bottom: 58px; right: -12px; }
+  .email-menu__dropdown { top: auto; bottom: 58px; }
 }

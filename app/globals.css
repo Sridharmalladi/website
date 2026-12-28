@@ -52,6 +52,7 @@ body:has(.living-field[data-ready="true"]) .motion-control { display: inline-fle
 .wordmark { display: inline-flex; width: max-content; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; letter-spacing: -.03em; }
 .wordmark__portrait { width: 48px; height: 48px; object-fit: contain; }
 .masthead nav { display: flex; align-items: center; gap: 12px; }
+.masthead__identity { display:flex; align-items:center; gap:18px; }
 .masthead nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; color: var(--ink); transition: color .2s ease; }
 .masthead nav a:hover { color: var(--pink); }
 .social-icon { width: 23px; height: 23px; fill: currentColor; stroke: none; }
@@ -301,22 +302,27 @@ html.lenis, html.lenis body { height: auto; }
 .introduction__note { max-width:420px; margin-top:24px; color:#e0dfdf; font-size:16px; line-height:1.7; }
 .introduction__scroll { display:flex; align-items:center; gap:28px; width:max-content; min-height:48px; font-size:14px; }
 .introduction__scroll span { font-size:26px; }
-.masthead nav .all-projects-link { font-size:13px; margin-right:16px; }
-.work { padding:48px 32px 36px; margin-bottom:70px; background:#202731f0; border:1px solid #e1d8e333; border-radius:22px; box-shadow:0 24px 80px #10152255; scroll-margin-top:24px; }
+.work { padding:48px 32px 36px; margin-bottom:70px; background:transparent; border:0; border-radius:0; box-shadow:none; scroll-margin-top:24px; }
 .work__heading { padding:0; border:0; align-items:center; }
 .project-grid,.project-index[data-selected="true"] .project-grid { gap:38px 24px; }
 .project-row__heading,.project-row__actions { text-shadow:none; }
 .project-index[data-selected="false"] .project-row:nth-child(-n+2) { padding:16px; border:1px solid #c4b4d642; border-radius:14px; background:#c4b4d609; }
 .project-row__teaser { color:var(--muted); }
-.credentials { position:fixed; z-index:20; right:20px; top:104px; bottom:80px; width:100px; }
+.credentials { position:fixed; z-index:20; right:20px; top:104px; bottom:80px; width:124px; }
 .credentials__panel { max-height:100%; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#c4b4d666 transparent; background:#1e2631dc; border:1px solid #e1d8e333; border-radius:24px; padding:18px 10px; backdrop-filter:blur(14px); }
 .credentials h2 { font-size:11px; font-weight:500; text-align:center; margin-bottom:16px; }
 .credentials__hint,.credentials__tab { display:none; }
 .credentials__list { list-style:none; padding:0; margin:0; display:grid; gap:12px; }
-.credentials__list a,.credentials__list button { width:60px; min-height:60px; margin:auto; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; border:1px solid #ffffff35; border-radius:18px; background:#f4f0e9; color:#202731; box-shadow:0 4px 16px #10152255; transition:transform .2s,background .2s; text-decoration:none; }
-.credentials__list a:hover,.credentials__list button:hover { transform:translateY(-2px); background:#fff; }
+.credentials__list a,.credentials__list button,.credentials__list .credentials__logo { width:78px; min-height:78px; margin:auto; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; border:1px solid #ffffff35; border-radius:20px; background:#f4f0e9; color:#202731; box-shadow:0 4px 16px #10152255; transition:transform .2s,background .2s; text-decoration:none; }
+.credentials__list a:hover,.credentials__list button:hover,.credentials__list .credentials__logo:hover { transform:translateY(-2px); background:#fff; }
 .credentials__list img { object-fit:contain; }
-.credentials__list li[data-status="Planned"] button { background:#c9cdd7; }
+.credentials__list li[data-issuer="openai"] img { filter: sepia(1) saturate(7) hue-rotate(105deg); }
+.credentials__list li[data-issuer="anthropic"] img { filter: sepia(1) saturate(7) hue-rotate(325deg); }
+.credentials__list li[data-issuer="google"] img { filter: sepia(1) saturate(8) hue-rotate(175deg); }
+.credentials__list li[data-issuer="ibm"] img { filter: sepia(1) saturate(8) hue-rotate(180deg); }
+.credentials__list li[data-issuer="coursera"] img { filter: sepia(1) saturate(8) hue-rotate(180deg); }
+.credentials__list li[data-issuer="huggingface"] img { filter: sepia(1) saturate(9) hue-rotate(355deg); }
+.credentials__list li[data-issuer="aws"] img { filter: sepia(1) saturate(9) hue-rotate(355deg); }
 .credentials__list small { font-size:9px; }
 .credentials__mobile-name { display:none; }
 .credentials__description { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
@@ -334,15 +340,23 @@ html.lenis, html.lenis body { height: auto; }
  .credentials h2 { font-size:23px; text-align:left; margin-bottom:8px; }
  .credentials__hint { display:block; font-size:13px; color:var(--muted); margin-bottom:24px; }
  .credentials__list { gap:22px; }
- .credentials__list a,.credentials__list button { width:100%; flex-direction:row; justify-content:flex-start; padding:12px; gap:14px; border-radius:12px; text-align:left; }
+ .credentials__list a,.credentials__list button,.credentials__list .credentials__logo { width:100%; flex-direction:row; justify-content:flex-start; padding:12px; gap:14px; border-radius:12px; text-align:left; }
  .credentials__mobile-name { display:block; font-size:13px; line-height:1.4; }
  .credentials__description { position:static; width:auto; height:auto; overflow:visible; clip-path:none; font-size:12px; line-height:1.65; color:var(--muted); margin-top:10px; }
  .credentials__description strong { display:none; }
  .credentials__description span { color:var(--lavender); }
  .credentials__tooltip { display:none; }
  .work { padding:28px 20px; }
- .masthead nav .all-projects-link { display:none; }
 }
+
+/* Projects float in the continuous gradient field. A selected project stays at the section top. */
+.project-index[data-selected="false"] .project-row,
+.project-index[data-selected="false"] .project-row:first-child,
+.project-index[data-selected="false"] .project-row:nth-child(-n+2),
+.project-index[data-selected="true"] .project-row { border:0; border-radius:0; background:transparent; box-shadow:none; padding:0; }
+.project-showcase { border:0; border-radius:0; background:transparent; box-shadow:none; }
+.project-showcase__header { border-bottom:1px solid #e1d8e333; padding-inline:0; }
+.project-showcase__body { padding-inline:0; }
 @media(max-width:600px) {
  .introduction { min-height:calc(100svh - 88px); padding-block:13vh 70px; }
  .introduction__copy { max-width:95%; }

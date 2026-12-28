@@ -17,10 +17,10 @@ test("the first viewport has a concise introduction and a static living-field fa
   assert.match(html, /data-living-canvas/);
 });
 
-test("the project browser preserves all fourteen projects in its grid", () => {
+test("the project browser preserves all eighteen projects in its grid", () => {
   const rows = html.match(/<article class="project-row/g) ?? [];
 
-  assert.equal(rows.length, 14);
+  assert.equal(rows.length, 18);
   assert.match(html, /class="project-grid" role="region" aria-label="Browse all projects"/);
   assert.match(css, /\.project-grid/);
 });

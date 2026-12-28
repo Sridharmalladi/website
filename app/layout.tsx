@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { site } from "@/config/site";
-import "@fontsource-variable/schibsted-grotesk";
+import "@fontsource-variable/eb-garamond";
 import "./globals.css";
 
 export const metadata: Metadata = {

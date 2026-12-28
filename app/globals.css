@@ -308,11 +308,11 @@ html.lenis, html.lenis body { height: auto; }
 .project-row__heading,.project-row__actions { text-shadow:none; }
 .project-index[data-selected="false"] .project-row:nth-child(-n+2) { padding:16px; border:1px solid #c4b4d642; border-radius:14px; background:#c4b4d609; }
 .project-row__teaser { color:var(--muted); }
-.credentials { position:fixed; z-index:20; right:20px; top:104px; bottom:80px; width:124px; }
+.credentials { position:fixed; z-index:20; right:20px; top:104px; bottom:80px; width:220px; }
 .credentials__panel { max-height:100%; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#c4b4d666 transparent; background:#1e2631dc; border:1px solid #e1d8e333; border-radius:24px; padding:18px 10px; backdrop-filter:blur(14px); }
 .credentials h2 { font-size:18px; font-weight:500; text-align:center; margin-bottom:16px; }
 .credentials__hint,.credentials__tab { display:none; }
-.credentials__list { list-style:none; padding:0; margin:0; display:grid; gap:12px; }
+.credentials__list { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
 .credentials__list a,.credentials__list button,.credentials__list .credentials__logo { width:86px; min-height:86px; margin:auto; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; border:1px solid #ffffff35; border-radius:20px; background:#f4f0e9; color:#202731; box-shadow:0 4px 16px #10152255; transition:transform .2s,background .2s; text-decoration:none; }
 .credentials__list a:hover,.credentials__list button:hover,.credentials__list .credentials__logo:hover { transform:translateY(-2px); background:#fff; }
 .credentials__list img { object-fit:contain; }
@@ -340,7 +340,7 @@ html.lenis, html.lenis body { height: auto; }
  .credentials[data-open="true"] .credentials__panel { display:block; }
  .credentials h2 { font-size:28px; text-align:left; margin-bottom:8px; }
  .credentials__hint { display:block; font-size:13px; color:var(--muted); margin-bottom:24px; }
- .credentials__list { gap:22px; }
+ .credentials__list { grid-template-columns:1fr; gap:22px; }
  .credentials__list a,.credentials__list button,.credentials__list .credentials__logo { width:100%; flex-direction:row; justify-content:flex-start; padding:12px; gap:14px; border-radius:12px; text-align:left; }
  .credentials__mobile-name { display:block; font-size:15px; line-height:1.4; }
  .credentials__description { position:static; width:auto; height:auto; overflow:visible; clip-path:none; font-size:14px; line-height:1.65; color:var(--muted); margin-top:10px; }

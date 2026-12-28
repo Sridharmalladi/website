@@ -71,7 +71,7 @@ export const site = {
       id: "cityfit",
       teaser: "Find a city that fits your life.",
       name: "CityFit",
-      summary: "Rank 32,333 US places by rent, commute, air quality, and climate—using the priorities that matter to you.",
+      summary: "Rank 32,333 US places by rent, commute, air quality, and climate using the priorities that matter to you.",
       href: "https://sridharmalladi.github.io/cityfit/",
       shot: "/shots/cityfit.png",
       alt: "CityFit map with priority sliders and places ranked by rent, commute, and climate",

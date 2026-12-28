@@ -4,7 +4,7 @@ export const credentials: Credential[] = [
   {
     "id": "3b13f0b3-06f3-48d5-9b5b-12c9a63c430c",
     "issuer": "openai",
-    "name": "Build With AI \u2014 OpenAI API",
+    "name": "Build With AI: OpenAI API",
     "description": "API-based AI applications, retrieval, evaluation, and agent workflows.",
     "href": "https://oaiacademy.credential.net/3b13f0b3-06f3-48d5-9b5b-12c9a63c430c",
     "status": "Completed",
@@ -13,7 +13,7 @@ export const credentials: Credential[] = [
   {
     "id": "68c217f4-a6d9-4f18-9540-d850a38716b1",
     "issuer": "openai",
-    "name": "Build with AI \u2014 Codex",
+    "name": "Build with AI: Codex",
     "description": "Agent-assisted development, workflow automation, and reviewing generated code.",
     "href": "https://oaiacademy.credential.net/68c217f4-a6d9-4f18-9540-d850a38716b1",
     "status": "Completed",
@@ -149,7 +149,7 @@ export const credentials: Credential[] = [
     "id": "hf-agents",
     "issuer": "huggingface",
     "name": "AI Agents",
-    "description": "Planned learning. Credential link will be added after completion.",
+    "description": "This credential is on my learning list.",
     "href": null,
     "status": "Planned",
     "kind": "Certificate"
@@ -158,7 +158,7 @@ export const credentials: Credential[] = [
     "id": "hf-mcp",
     "issuer": "huggingface",
     "name": "MCP",
-    "description": "Planned learning. Credential link will be added after completion.",
+    "description": "This credential is on my learning list.",
     "href": null,
     "status": "Planned",
     "kind": "Certificate"
@@ -167,7 +167,7 @@ export const credentials: Credential[] = [
     "id": "aws-agents",
     "issuer": "aws",
     "name": "Agentic AI Demonstrated",
-    "description": "Planned learning. Credential link will be added after completion.",
+    "description": "This credential is on my learning list.",
     "href": null,
     "status": "Planned",
     "kind": "Certificate"
@@ -176,7 +176,7 @@ export const credentials: Credential[] = [
     "id": "aws-mlops",
     "issuer": "aws",
     "name": "MLOps Demonstrated",
-    "description": "Planned learning. Credential link will be added after completion.",
+    "description": "This credential is on my learning list.",
     "href": null,
     "status": "Planned",
     "kind": "Certificate"

@@ -18,7 +18,7 @@ export default function CentralClock() {
         hour: "numeric",
         minute: "2-digit",
       }).format(now)
-    : "––:––";
+    : "waiting";
 
   return (
     <div className="central-clock" aria-label="Current time in Texas">

@@ -1,11 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import SocialIcon from "@/components/SocialIcon";
 
 export default function EmailMenu({ email }: { email: string }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const closeOnOutsideClick = (event: PointerEvent) => {
+      if (!root.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", closeOnOutsideClick);
+    return () => document.removeEventListener("pointerdown", closeOnOutsideClick);
+  }, []);
 
   async function copyEmail() {
     try {
@@ -18,7 +27,7 @@ export default function EmailMenu({ email }: { email: string }) {
   }
 
   return (
-    <div className="email-menu">
+    <div ref={root} className="email-menu">
       <a className="email-menu__trigger" href={`mailto:${email}`} aria-label="Email Sridhar Malladi" aria-haspopup="menu" aria-expanded={open} onClick={(event) => { event.preventDefault(); setOpen((value) => !value); }}>
         <SocialIcon name="gmail" />
       </a>

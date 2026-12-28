@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { credentials } from "@/config/credentials";
 
 const credentialPriority = [
@@ -31,9 +31,17 @@ export default function Credentials() {
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const toggle = useRef<HTMLButtonElement>(null);
+  const root = useRef<HTMLElement>(null);
   const active = credentials.find(item => item.id === selected);
   const orderedCredentials = [...credentials].sort((a, b) => credentialPriority.indexOf(a.id) - credentialPriority.indexOf(b.id));
-  return <aside className="credentials" aria-label="Certifications" data-open={open} onKeyDown={event => {
+  useEffect(() => {
+    const closeOnOutsideClick = (event: PointerEvent) => {
+      if (!root.current?.contains(event.target as Node)) { setOpen(false); setSelected(null); }
+    };
+    document.addEventListener("pointerdown", closeOnOutsideClick);
+    return () => document.removeEventListener("pointerdown", closeOnOutsideClick);
+  }, []);
+  return <aside ref={root} className="credentials" aria-label="Certifications" data-open={open} onKeyDown={event => {
     if (event.key === "Escape") { setOpen(false); setSelected(null); toggle.current?.focus(); }
   }}>
     <button ref={toggle} className="credentials__tab" type="button" aria-expanded={open} aria-controls="credential-list" onClick={() => setOpen(!open)}>{open ? "Close certifications ×" : "Certifications"}</button>
@@ -47,6 +55,6 @@ export default function Credentials() {
         </li>)}
       </ul>
     </div>
-    {active && <div className="credentials__tooltip"><span>{active.kind}</span><strong>{active.name}</strong><p>{active.description}</p>{active.href ? <a href={active.href} target="_blank" rel="noopener noreferrer">Open certificate ↗</a> : <small>Credential link coming later</small>}</div>}
+    {active && <div className="credentials__tooltip"><Image src={`/logos/${active.issuer}.svg`} width={88} height={88} alt="" /><span>{active.kind}</span><strong>{active.name}</strong>{active.href ? <a href={active.href} target="_blank" rel="noopener noreferrer">View certificate</a> : <small>Credential link coming later</small>}</div>}
   </aside>;
 }

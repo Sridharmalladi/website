@@ -388,7 +388,7 @@ html.lenis, html.lenis body { height: auto; }
 .email-menu__dropdown { position: absolute; z-index: 40; top: 58px; right: 0; display: grid; min-width: 168px; padding: 6px; border: 1px solid #ffffff2e; border-radius: 12px; background: #1e2631f5; box-shadow: 0 16px 36px #101522b8; backdrop-filter: blur(14px); }
 .email-menu__dropdown a, .email-menu__dropdown button { padding: 11px 12px; border: 0; background: transparent; color: var(--ink); text-align: left; white-space: nowrap; }
 .email-menu__dropdown a:hover, .email-menu__dropdown button:hover { background: #ffffff12; }
-.credentials__tooltip { right: 250px; width: min(380px, calc(100vw - 40px)); padding: 14px; overflow: hidden; }
+.credentials__tooltip { right: calc(20px + 430px + 16px); width: min(380px, calc(100vw - 40px)); padding: 14px; overflow: hidden; }
 .credentials__tooltip > iframe { display: block; width: 100%; height: 250px; border: 0; border-radius: 10px; background: #fff; }
 .credentials__tooltip > img { display: block; width: 88px; height: 88px; margin: 28px auto 14px; padding: 12px; border-radius: 16px; background: #ffffff; }
 .credentials__tooltip p { display: none; }

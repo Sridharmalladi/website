@@ -3,6 +3,7 @@ import { test, expect } from "@playwright/test";
 test('opening contains no projects and desktop credentials explain skills', async ({ page }) => {
   await page.goto('/');
   expect((await page.locator('#work').boundingBox())!.y).toBeGreaterThanOrEqual(900);
+  await page.getByRole('button', {name:'Certifications', exact:true}).click();
   const credential = page.locator('.credentials__list a').first();
   await credential.focus();
   await expect(page.locator('.credentials__tooltip')).toContainText('OpenAI API');

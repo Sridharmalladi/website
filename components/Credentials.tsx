@@ -47,6 +47,6 @@ export default function Credentials() {
         </li>)}
       </ul>
     </div>
-    {active && <div className="credentials__tooltip" aria-hidden="true"><span>{active.kind}</span><strong>{active.name}</strong><p>{active.description}</p>{active.href && <small>Click the logo to view credential ↗</small>}</div>}
+    {active && <div className="credentials__tooltip"><span>{active.kind}</span><strong>{active.name}</strong><p>{active.description}</p>{active.href ? <a href={active.href} target="_blank" rel="noopener noreferrer">Open certificate ↗</a> : <small>Credential link coming later</small>}</div>}
   </aside>;
 }

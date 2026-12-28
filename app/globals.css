@@ -379,68 +379,25 @@ html.lenis, html.lenis body { height: auto; }
  .project-row .project-row__actions { flex-wrap:wrap; gap:4px; }
 }
 
-/* Timber controls match the bridge and canal promenade. */
-.credentials__tab,
-.motion-control {
-  background:
-    repeating-linear-gradient(0deg, #6b422d 0 3px, #7f5135 3px 5px, #5a3728 5px 8px),
-    linear-gradient(90deg, #93603e, #573528);
-  border: 1px solid #3e241b;
-  border-radius: 3px;
-  color: #f5dfbd;
-  box-shadow: inset 0 0 0 1px #b77a4d66, 3px 4px 0 #2c1912, 0 10px 22px #28181199;
-  text-shadow: 0 1px #3b2118;
-}
-.credentials__panel {
-  background:
-    repeating-linear-gradient(0deg, #68412d 0 4px, #7c4f34 4px 7px, #583527 7px 11px),
-    linear-gradient(90deg, #8f5d3d, #4a2d21);
-  border: 1px solid #3e241b;
-  border-radius: 4px;
-  box-shadow: inset 0 0 0 1px #b77a4d66, 5px 7px 0 #2c1912, 0 20px 60px #24150fcc;
-}
-.credentials__panel h2,
-.credentials__hint { color: #ffe7be; text-shadow: 0 1px #3b2118; }
-.credentials__list a,
-.credentials__list button,
-.credentials__list .credentials__logo {
-  background:
-    repeating-linear-gradient(0deg, #895938 0 3px, #9b6945 3px 5px, #70452f 5px 8px) !important;
-  border: 1px solid #41271c;
-  border-radius: 3px;
-  color: #fff0d2;
-  box-shadow: inset 0 0 0 1px #d0965f55, 3px 4px 0 #2c1912;
-}
-.credentials__list a:hover,
-.credentials__list button:hover,
-.credentials__list .credentials__logo:hover {
-  background: repeating-linear-gradient(0deg, #a56d48 0 3px, #b77b50 3px 5px, #805137 5px 8px) !important;
-}
-.credentials__tooltip {
-  background: repeating-linear-gradient(0deg, #68412d 0 4px, #7c4f34 4px 7px, #583527 7px 11px);
-  border: 1px solid #3e241b;
-  border-radius: 3px;
-  color: #fff0d2;
-  box-shadow: inset 0 0 0 1px #b77a4d66, 4px 5px 0 #2c1912, 0 16px 48px #24150fcc;
-}
-.credentials__tooltip span,
-.credentials__tooltip small { color: #f4c98c; }
-.credentials__tooltip a { color: #ffe3b5; }
-
-/* Final control polish: larger, irregular timber and clearer contact actions. */
+/* Final minimal control polish. */
 .wordmark__portrait { filter: saturate(.9); }
 .social-icon { width: 30px; height: 30px; }
 .email-menu { position: relative; display: inline-flex; }
 .email-menu__trigger { display: inline-flex; align-items: center; justify-content: center; min-width: 52px; min-height: 52px; padding: 0; border: 0; background: transparent; color: inherit; }
 .email-menu__trigger .social-icon { width: 30px; height: 30px; }
-.email-menu__dropdown { position: absolute; z-index: 40; top: 58px; right: 0; display: grid; min-width: 168px; padding: 6px; border: 1px solid #3e241b; border-radius: 3px; background: repeating-linear-gradient(0deg,#68412d 0 4px,#7c4f34 4px 7px,#583527 7px 11px); box-shadow: 3px 4px 0 #2c1912, 0 16px 32px #24150fcc; }
-.email-menu__dropdown a, .email-menu__dropdown button { padding: 11px 12px; border: 0; background: transparent; color: #fff0d2; text-align: left; white-space: nowrap; }
-.email-menu__dropdown a:hover, .email-menu__dropdown button:hover { background: #b77b5066; }
+.email-menu__dropdown { position: absolute; z-index: 40; top: 58px; right: 0; display: grid; min-width: 168px; padding: 6px; border: 1px solid #ffffff2e; border-radius: 12px; background: #1e2631f5; box-shadow: 0 16px 36px #101522b8; backdrop-filter: blur(14px); }
+.email-menu__dropdown a, .email-menu__dropdown button { padding: 11px 12px; border: 0; background: transparent; color: var(--ink); text-align: left; white-space: nowrap; }
+.email-menu__dropdown a:hover, .email-menu__dropdown button:hover { background: #ffffff12; }
 .credentials__tab { min-height: 58px; padding: 15px 25px; font-size: 16px; }
 .motion-control { min-height: 50px; gap: 8px; padding: 11px 16px; font-size: 12px; }
-.credentials__list a, .credentials__list button, .credentials__list .credentials__logo { min-height: 104px; }
-.credentials__list li:nth-child(3n) a, .credentials__list li:nth-child(3n) .credentials__logo { border-radius: 4px 18px 5px 15px; transform: rotate(-.35deg); }
-.credentials__list li:nth-child(3n + 1) a, .credentials__list li:nth-child(3n + 1) .credentials__logo { border-radius: 16px 4px 14px 6px; transform: rotate(.3deg); }
+.credentials__list a, .credentials__list button, .credentials__list .credentials__logo { min-height: 104px; border-radius: 20px; }
+.credentials__list li[data-issuer="openai"] a,.credentials__list li[data-issuer="openai"] .credentials__logo { background:#d9f6ea !important; color:#202731; }
+.credentials__list li[data-issuer="anthropic"] a,.credentials__list li[data-issuer="anthropic"] .credentials__logo { background:#ffe3d5 !important; color:#202731; }
+.credentials__list li[data-issuer="google"] a,.credentials__list li[data-issuer="google"] .credentials__logo { background:#e4efff !important; color:#202731; }
+.credentials__list li[data-issuer="ibm"] a,.credentials__list li[data-issuer="ibm"] .credentials__logo { background:#dceaff !important; color:#202731; }
+.credentials__list li[data-issuer="coursera"] a,.credentials__list li[data-issuer="coursera"] .credentials__logo { background:#dceaff !important; color:#202731; }
+.credentials__list li[data-issuer="huggingface"] a,.credentials__list li[data-issuer="huggingface"] .credentials__logo { background:#fff1bf !important; color:#202731; }
+.credentials__list li[data-issuer="aws"] a,.credentials__list li[data-issuer="aws"] .credentials__logo { background:#ffe1bd !important; color:#202731; }
 @media (max-width: 900px) {
   .credentials { left: 20px; right: auto; bottom: 88px; }
   .credentials__tab { min-height: 54px; padding: 13px 21px; font-size: 15px; }

@@ -30,10 +30,21 @@ const credentialPriority = [
 export default function Credentials() {
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
+  const [previewPosition, setPreviewPosition] = useState({ top: 0, left: 0 });
   const toggle = useRef<HTMLButtonElement>(null);
   const root = useRef<HTMLElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
   const active = credentials.find(item => item.id === selected);
   const orderedCredentials = [...credentials].sort((a, b) => credentialPriority.indexOf(a.id) - credentialPriority.indexOf(b.id));
+  const showPreview = (id: string, element: HTMLElement) => {
+    const tile = element.getBoundingClientRect();
+    const panelLeft = panel.current?.getBoundingClientRect().left ?? tile.left;
+    setPreviewPosition({
+      top: Math.max(12, Math.min(tile.top, window.innerHeight - 220)),
+      left: Math.max(12, panelLeft - 306),
+    });
+    setSelected(id);
+  };
   useEffect(() => {
     const closeOnOutsideClick = (event: PointerEvent) => {
       if (!root.current?.contains(event.target as Node)) { setOpen(false); setSelected(null); }
@@ -45,16 +56,16 @@ export default function Credentials() {
     if (event.key === "Escape") { setOpen(false); setSelected(null); toggle.current?.focus(); }
   }}>
     <button ref={toggle} className="credentials__tab" type="button" aria-expanded={open} aria-controls="credential-list" onClick={() => setOpen(!open)}>{open ? "Close certifications ×" : "Certifications"}</button>
-    <div className="credentials__panel" id="credential-list" data-lenis-prevent>
+    <div ref={panel} className="credentials__panel" id="credential-list" data-lenis-prevent onScroll={() => setSelected(null)}>
       <h2>Certifications</h2>
       <p className="credentials__hint">Learning, put into practice.</p>
       <ul className="credentials__list">
-        {orderedCredentials.map(item => <li key={item.id} data-status={item.status} data-issuer={item.issuer} onMouseEnter={() => setSelected(item.id)} onFocus={() => setSelected(item.id)} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setSelected(null); }}>
+        {orderedCredentials.map(item => <li key={item.id} data-status={item.status} data-issuer={item.issuer} onMouseEnter={event => showPreview(item.id, event.currentTarget)} onFocus={event => showPreview(item.id, event.currentTarget)} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setSelected(null); }}>
           {item.href ? <a href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`${item.name}, ${item.kind}, opens in a new tab`} aria-describedby={`credential-${item.id}`}><Image src={`/logos/${item.issuer}.svg`} width={40} height={40} alt="" /><span className="credentials__mobile-name">{item.name}</span></a> : <span className="credentials__logo" aria-describedby={`credential-${item.id}`}><Image src={`/logos/${item.issuer}.svg`} width={40} height={40} alt="" /><span className="credentials__mobile-name">{item.name}</span></span>}
           <div className="credentials__description" id={`credential-${item.id}`}><strong>{item.name}</strong><span>{item.kind}</span><p>{item.description}</p></div>
         </li>)}
       </ul>
     </div>
-    {active && <div className="credentials__tooltip">{active.href ? <iframe src={active.href} title={`${active.name} certificate`} loading="lazy" /> : <Image src={`/logos/${active.issuer}.svg`} width={88} height={88} alt="" />}<strong>{active.name}</strong>{active.href ? <a href={active.href} target="_blank" rel="noopener noreferrer">Open certificate</a> : <small>Credential link coming later</small>}</div>}
+    {active && <div className="credentials__tooltip" style={previewPosition}><span>{active.kind}</span><strong>{active.name}</strong><p>{active.description}</p>{active.href ? <a href={active.href} target="_blank" rel="noopener noreferrer">Open certificate</a> : null}</div>}
   </aside>;
 }

@@ -237,6 +237,18 @@ export const site = {
       tags: ["Science", "Visualization"],
       linkLabel: "Open project",
     },
+    {
+      id: "leadpilot",
+      teaser: "Turn two websites into a sourced sales brief.",
+      name: "LeadPilot",
+      summary: "A native macOS research prototype where evidence-backed agents compare a seller and a prospect, audit claims, and draft a sales briefing and email.",
+      href: "https://github.com/Sridharmalladi/LeadPilot",
+      shot: "/shots/leadpilot.jpg",
+      alt: "LeadPilot macOS window showing a completed workflow graph, seller research conclusion, and a saved run status",
+      featured: false,
+      tags: ["macOS", "Agents"],
+      linkLabel: "View source",
+    },
   ] satisfies Project[],
   socials: {
     github: "https://github.com/Sridharmalladi",

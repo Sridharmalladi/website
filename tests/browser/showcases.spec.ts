@@ -25,9 +25,9 @@ test("desktop: all projects open, close, retain links and keyboard focus", async
   await expect(page.locator(".project-index")).toHaveAttribute("data-enhanced", "true");
   await page.waitForTimeout(1600);
   await page.screenshot({ path: ".impeccable/review/dark/desktop.png" });
-  await expect(page.locator(".project-row")).toHaveCount(18);
+  await expect(page.locator(".project-row")).toHaveCount(19);
   const rows = page.locator(".project-row");
-  for (let index = 0; index < 18; index++) {
+  for (let index = 0; index < 19; index++) {
     const row = rows.nth(index);
     const toggle = row.locator(".project-row__toggle");
     await toggle.focus();
@@ -113,8 +113,8 @@ test("without JavaScript: every project description and destination remains usab
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto("http://localhost:4174");
-  await expect(page.locator(".project-row__summary:visible")).toHaveCount(18);
-  await expect(page.locator(".project-row__cta")).toHaveCount(18);
+  await expect(page.locator(".project-row__summary:visible")).toHaveCount(19);
+  await expect(page.locator(".project-row__cta")).toHaveCount(19);
   await expect(page.locator(".project-row__source")).toHaveCount(4);
   await context.close();
 });

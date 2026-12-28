@@ -565,12 +565,28 @@ export default function CityScene({ paused }: { paused: boolean }) {
 
       // A red-shirt guide stands on the center bridge and carries Sridhar's portrait.
       const guide = new T.Group();
-      const guideBody = new T.Mesh(new T.CylinderGeometry(.18, .23, .58, 8), material(0xb83b46));
-      guideBody.position.y = .52;
+      const guideBody = new T.Mesh(new T.CylinderGeometry(.22, .27, .68, 8), material(0xb83b46));
+      guideBody.position.y = .58;
       guide.add(guideBody);
-      const guideLegs = new T.Mesh(new T.BoxGeometry(.28, .42, .16), material(0x303745));
-      guideLegs.position.y = .1;
+      const guideHead = new T.Mesh(new T.SphereGeometry(.19, 12, 8), material(0xd59b7b));
+      guideHead.position.y = 1.08;
+      guide.add(guideHead);
+      for (const side of [-1, 1]) {
+        const lens = new T.Mesh(new T.TorusGeometry(.065, .012, 6, 12), material(0x262a31));
+        lens.position.set(side * .07, 1.09, .18);
+        lens.rotation.x = Math.PI / 2;
+        guide.add(lens);
+      }
+      const glassesBridge = new T.Mesh(new T.BoxGeometry(.055, .012, .012), material(0x262a31));
+      glassesBridge.position.set(0, 1.09, .18);
+      guide.add(glassesBridge);
+      const guideLegs = new T.Mesh(new T.BoxGeometry(.3, .46, .18), material(0x303745));
+      guideLegs.position.y = .08;
       guide.add(guideLegs);
+      const guideArm = new T.Mesh(new T.CylinderGeometry(.055, .065, .42, 7), material(0xb83b46));
+      guideArm.position.set(.24, .62, .02);
+      guideArm.rotation.z = -.35;
+      guide.add(guideArm);
       const portraitTexture = new T.TextureLoader().load("/portrait.webp");
       const portraitMaterial = new T.SpriteMaterial({ map: portraitTexture, transparent: true, depthTest: false });
       const portrait = new T.Sprite(portraitMaterial);
@@ -578,6 +594,8 @@ export default function CityScene({ paused }: { paused: boolean }) {
       portrait.position.set(0, 1.08, 0);
       guide.add(portrait);
       guide.position.set(0, .34, 0);
+      guide.rotation.z = -.08;
+      guide.scale.setScalar(1.28);
       scene.add(guide);
 
       const reduce = matchMedia("(prefers-reduced-motion: reduce)");

@@ -121,11 +121,13 @@ export default function CityScene({ paused }: { paused: boolean }) {
         }
         const colors = kind === "cherry" ? blossom : kind === "green" ? leaves : embers;
         const bark = kind === "cherry" ? 0x6f545c : 0x6d5a4b;
-        const h = (kind === "cherry" ? 1.65 : 1.85) * s;
+        const h = range(1.4, 2.5) * s;
         add(bark, flat(new T.CylinderGeometry(.07 * s, .16 * s, h, 5)), x, base + h / 2, z, rnd() * 6, 0, range(-.1, .1));
-        const n = 3 + (rnd() < .5 ? 1 : 0);
+        const n = 4 + Math.floor(rnd() * 5);
         for (let k = 0; k < n; k++) {
           const a = k * 2.4 + rnd();
+          const branch = flat(new T.CylinderGeometry(.025 * s, .06 * s, .9 * s, 6));
+          add(bark, branch, x + Math.cos(a) * .25 * s, base + h - .25 * s, z + Math.sin(a) * .25 * s, a, .55);
           blob(range(.55, .86) * s, pick(colors), x + Math.cos(a) * range(.25, .6) * s, base + h + (.05 + k * .28) * s, z + Math.sin(a) * range(.22, .55) * s, 1.06, range(.78, .96), 1.02, 1);
         }
         if (rnd() < .4) blob(.4 * s, pick(colors), x + range(-.55, .55) * s, base + h - .1 * s, z + range(-.55, .55) * s, 1.1, .7, 1, 1);
@@ -243,13 +245,46 @@ export default function CityScene({ paused }: { paused: boolean }) {
           if (col === 0) continue;
           const id = (row + 8) * 16 + (col + 8);
           const x = col * 7 + range(-.45, .45), z = roadZ + range(3.6, 4.05);
-          const h = 2.0 + rnd() * 2.1;
+          const h = 1.8 + rnd() * 3.9;
+          const width = range(2.8, 4.7), depth = range(2.7, 3.9);
+          const facade = pick([0xb3a59d, 0x9b9c8d, 0xc1ad94, 0xa9a59f, 0xb7a691, 0xa1a89c]);
+          const roofColor = pick([0x45515a, 0x6b5951, 0x53675e, 0x696778, 0x746351, 0x39484f]);
           const tall = h > 3.05;
-          box(4, h, 3.4, pick([0xb3a59d, 0x9b9c8d, 0xc1ad94, 0xa9a59f, 0xb7a691, 0xa1a89c]), x, h / 2, z);
-          box(4.4, .28, 3.8, 0x707b79, x, .05, z);
+          box(width, h, depth, facade, x, h / 2, z);
+          box(width + .3, .28, depth + .3, 0x707b79, x, .05, z);
           for (const side of [-1, 1]) box(.14, h, .14, 0x604c40, x + side * 1.9, h / 2, z + 1.72);
           box(4, .16, .13, 0x604c40, x, h * .72, z + 1.75);
-          roof(pick([0x45515a, 0x6b5951, 0x53675e, 0x696778, 0x746351, 0x39484f]), x, h, z, range(.95, 1.05));
+          // Each address has a distinct combination of massing, roof and facade details.
+          const roofType = id % 6;
+          if (roofType === 0) roof(roofColor, x, h, z, width / 4.5);
+          else if (roofType === 1) {
+            box(width + .45, .16, depth + .45, roofColor, x, h + .08, z);
+            box(width * .55, .8, depth * .65, facade, x + width * .16, h + .4, z);
+            box(width * .6, .12, depth * .7, roofColor, x + width * .16, h + .85, z);
+          } else if (roofType === 2) {
+            const g = flat(new T.CylinderGeometry(0, 1, 1, 4));
+            g.rotateY(Math.PI / 4); g.scale(width * .8, range(.9, 1.7), depth * .8);
+            add(roofColor, g, x, h + .6, z);
+          } else if (roofType === 3) {
+            box(width + .4, .18, depth + .45, roofColor, x, h + .12, z);
+            for (const side of [-1, 1]) box(width + .35, .35, .12, facade, x, h + .3, z + side * depth / 2);
+            for (let k = 0; k < 3; k++) box(.65, .07, 1.1, 0x354d65, x - .8 + k * .8, h + .25, z, .12);
+          } else if (roofType === 4) {
+            roof(roofColor, x, h, z, width / 4.8);
+            roof(roofColor, x + width * .26, h + .42, z - .25, width / 8);
+          } else {
+            add(roofColor, flat(new T.BoxGeometry(width + .4, .15, depth + .4)), x, h + .3, z, 0, .18);
+            box(.4, range(.7, 1.3), .45, 0x796052, x - width * .28, h + .5, z - .4);
+          }
+          // Side glazing, lintels and street-level masonry add depth from the aerial view.
+          const floors = Math.max(1, Math.floor(h / 1.5));
+          for (let floor = 0; floor < floors; floor++) {
+            for (let win = 0; win < 3; win++) {
+              const wz = z - depth * .32 + win * depth * .32;
+              box(.035, .55, range(.35, .6), pick([0x718b91, 0xd9b883, 0x536c79]), x + width / 2 + .02, .9 + floor * 1.4, wz);
+            }
+            box(width + .08, .08, depth + .08, 0x827c70, x, .25 + floor * 1.4, z);
+          }
           const fabric = pick([0x93585a, 0x526d7a, 0xb28a58, 0x647a60, 0x8d6b8a]);
           const variant = id % 5;
           if (variant === 0) {
@@ -386,6 +421,7 @@ export default function CityScene({ paused }: { paused: boolean }) {
       const resident = (child = false) => {
         const group = new T.Group();
         const coat = pick(coats), pant = pick(pants);
+        const build = range(.78, 1.22), stature = range(.87, 1.15);
         const long = rnd() < .42;
         const body = part(rg.body, coat, group, 0, long ? .56 : .62, 0);
         if (long) body.scale.set(1, 1.22, 1);
@@ -424,7 +460,7 @@ export default function CityScene({ paused }: { paused: boolean }) {
         } else if (acc < .62) {
           part(rg.bag, pick(bagColors), group, 0, .7, -.17);
         }
-        group.scale.setScalar(child ? .66 : range(.9, 1.1));
+        group.scale.set(build * (child ? .66 : 1), stature * (child ? .66 : 1), range(.85, 1.15) * (child ? .66 : 1));
         scene.add(group);
         return { group, limbs, umbrella };
       };
@@ -510,6 +546,23 @@ export default function CityScene({ paused }: { paused: boolean }) {
         return { group, lane: (i % 2 ? 1 : -1) * (.6 + (i % 3) * .35), speed: range(.22, .4), phase: rnd() * 102, dir: i % 2 ? 1 : -1, bob: rnd() * 6 };
       });
 
+      // Birds bank along independent routes; each wing rotates around its shoulder.
+      const wingGeometry = new T.BufferGeometry();
+      wingGeometry.setAttribute("position", new T.Float32BufferAttribute([0,0,0, .95,0,-.2, .35,0,.22], 3));
+      wingGeometry.computeVertexNormals();
+      const birds = Array.from({ length: desktop ? 13 : 6 }, (_, i) => {
+        const group = new T.Group();
+        const body = part(rg.head, i % 3 ? 0x333d48 : 0xe3ddd2, group);
+        body.scale.set(.65, .65, 2.3);
+        const wings = [-1, 1].map(side => {
+          const wing = part(wingGeometry, i % 3 ? 0x49535c : 0xd7d3cb, group);
+          wing.scale.x = side;
+          return { wing, side };
+        });
+        group.scale.setScalar(range(.55, .95)); scene.add(group);
+        return { group, wings, phase: i * 2.31, radius: range(10, 31), altitude: range(7, 14), speed: range(.06, .12) };
+      });
+
       const reduce = matchMedia("(prefers-reduced-motion: reduce)");
       let frame = 0, time = 0, last = 0;
       const render = (now: number) => {
@@ -551,6 +604,13 @@ export default function CityScene({ paused }: { paused: boolean }) {
           b.group.position.set(b.lane, -.11 + Math.sin(time * 1.3 + b.bob) * .018, b.dir > 0 ? -72 + travel : 30 - travel);
           b.group.rotation.y = b.dir > 0 ? 0 : Math.PI;
           b.group.rotation.z = Math.sin(time * .9 + b.bob) * .02;
+        }
+        for (const bird of birds) {
+          const angle = time * bird.speed + bird.phase;
+          bird.group.position.set(Math.cos(angle) * bird.radius, bird.altitude + Math.sin(angle * 2) * .8, -12 + Math.sin(angle) * bird.radius * .6);
+          bird.group.rotation.set(0, -angle, Math.sin(angle * 1.7) * .15);
+          const flap = Math.sin(time * 4.5 + bird.phase) * (Math.sin(time * .45 + bird.phase) > 0 ? .55 : .08);
+          for (const { wing, side } of bird.wings) wing.rotation.z = side * flap;
         }
         renderer.render(scene, camera);
         if (canvas.current) canvas.current.dataset.ready = "true";

@@ -254,3 +254,8 @@ A thin top rule separates a quiet two-ended footer. It uses muted 12px type, a 1
 - **Don't** add another font family or another smooth-scroll engine.
 - **Don't** require pointer tilt or WebGL to understand or access the work.
 - **Don't** replace screenshots with invented project imagery or add unsupported claims.
+
+
+## December 2026 portfolio update
+
+The first viewport contains the introduction, city scene, petals, and a right-side credential rail. Projects begin below the fold in a shared dark frame, with HTA and AI Eval first and no category filters. At 900px and below, a Certifications button opens a scrollable panel. Credential logos link to completion records; hover and keyboard focus explain learning outcomes. Planned Hugging Face and AWS entries have no credential links. OpenAI entries include only pathway completions; Anthropic entries are completion badges. City architecture varies in massing, roof form, facade details, and side glazing; trees and residents vary in proportions. Birds follow independent animated routes. Existing pause and reduced-motion behavior applies to the scene.

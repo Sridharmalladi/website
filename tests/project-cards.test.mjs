@@ -48,10 +48,12 @@ test("ReadHelp opens its hosted demo without exposing the private repository", (
   assert.doesNotMatch(card, /github\.com\/Sridharmalladi\/readhelp/);
 });
 
-test("ReadHelp is the first project shown", () => {
+test("HTA and AI Eval lead the project collection", () => {
   const firstCard = html.match(/<article class="project-row"[^>]*>.*?<\/article>/s)?.[0];
 
-  assert.match(firstCard ?? "", />ReadHelp</);
+  assert.match(firstCard ?? "", />HTA/);
+  const cards = html.match(/<article class="project-row"[^>]*>.*?<\/article>/gs) ?? [];
+  assert.match(cards[1], />AI Eval</);
 });
 
 test("Experiment Verdict links to the hosted interactive demo", () => {

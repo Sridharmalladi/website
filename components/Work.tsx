@@ -93,7 +93,7 @@ export default function Work() {
 
   return (
     <section className="work page-frame" id="work" aria-label="Projects">
-      <div className="work__heading"><span>{site.projects.length} experiments &amp; useful tools</span></div>
+      <div className="work__heading"><h2>Projects</h2><span>{site.projects.length} experiments &amp; useful tools</span></div>
       <div ref={root} className="project-index" data-enhanced={enhanced} data-selected={Boolean(project)} onKeyDown={event => {
         if (event.key === "Escape" && active) { event.preventDefault(); select(null); }
       }}>

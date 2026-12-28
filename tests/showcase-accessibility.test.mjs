@@ -5,7 +5,7 @@ import test from "node:test";
 const html = readFileSync(new URL("../out/index.html", import.meta.url), "utf8");
 
 test("all nineteen showcases have named keyboard controls and unique detail regions", () => {
-  const controls = [...html.matchAll(/aria-expanded="false" aria-controls="([^"]+)"/g)];
+  const controls = [...html.matchAll(/aria-expanded="false" aria-controls="(details-[^"]+)"/g)];
   assert.equal(controls.length, 19);
   assert.equal(new Set(controls.map(match => match[1])).size, 19);
   for (const [, id] of controls) assert.ok(html.includes(`id="${id}"`));

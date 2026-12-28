@@ -380,3 +380,44 @@ html.lenis, html.lenis body { height: auto; }
  .site-shell { background:linear-gradient(90deg,#17212bd9,#17212b70); }
  .project-row .project-row__actions { flex-wrap:wrap; gap:4px; }
 }
+
+/* Timber controls match the bridge and canal promenade. */
+.credentials__tab,
+.motion-control {
+  background: linear-gradient(135deg, #8d5b3e 0%, #6d432d 48%, #4d2f24 100%);
+  border-color: #d6a36d;
+  color: #fff0d2;
+  box-shadow: inset 0 1px #edc18d80, 0 8px 24px #28181199;
+  text-shadow: 0 1px #3b2118;
+}
+.credentials__panel {
+  background:
+    linear-gradient(90deg, #4a2d22aa 0 2px, transparent 2px 42px, #bd815045 42px 44px, transparent 44px 100%),
+    linear-gradient(135deg, #7b5037f5, #4c3025f5);
+  border-color: #c58b5d;
+  box-shadow: inset 0 1px #efc58f55, 0 20px 60px #24150fcc;
+}
+.credentials__panel h2,
+.credentials__hint { color: #ffe7be; text-shadow: 0 1px #3b2118; }
+.credentials__list a,
+.credentials__list button,
+.credentials__list .credentials__logo {
+  background: linear-gradient(145deg, #a86f49, #69402d) !important;
+  border-color: #d29a68;
+  color: #fff0d2;
+  box-shadow: inset 0 1px #f0c18a66, 0 5px 14px #2b1a1490;
+}
+.credentials__list a:hover,
+.credentials__list button:hover,
+.credentials__list .credentials__logo:hover {
+  background: linear-gradient(145deg, #bd8054, #7b4a32) !important;
+}
+.credentials__tooltip {
+  background: linear-gradient(145deg, #7b5037, #4c3025);
+  border-color: #d6a36d;
+  color: #fff0d2;
+  box-shadow: inset 0 1px #efc58f55, 0 16px 48px #24150fcc;
+}
+.credentials__tooltip span,
+.credentials__tooltip small { color: #f4c98c; }
+.credentials__tooltip a { color: #ffe3b5; }

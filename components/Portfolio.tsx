@@ -1,4 +1,5 @@
 import SocialIcon from "@/components/SocialIcon";
+import EmailMenu from "@/components/EmailMenu";
 import Image from "next/image";
 import LivingField from "@/components/LivingField";
 import MotionDirector from "@/components/MotionDirector";
@@ -22,7 +23,7 @@ export default function Portfolio() {
           </a>
           <nav aria-label="Main navigation">
             <a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn, opens in a new tab" title="LinkedIn"><SocialIcon name="linkedin" /></a>
-            <a href={`mailto:${site.socials.email}`} aria-label="Email Sridhar Malladi" title="Gmail"><SocialIcon name="gmail" /></a>
+            <EmailMenu email={site.socials.email} />
             <a href={site.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub, opens in a new tab" title="GitHub"><SocialIcon name="github" /></a>
           </nav>
           </div>

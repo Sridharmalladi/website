@@ -426,3 +426,25 @@ html.lenis, html.lenis body { height: auto; }
 .credentials__tooltip span,
 .credentials__tooltip small { color: #f4c98c; }
 .credentials__tooltip a { color: #ffe3b5; }
+
+/* Final control polish: larger, irregular timber and clearer contact actions. */
+.wordmark__portrait { filter: saturate(.9); }
+.social-icon { width: 30px; height: 30px; }
+.email-menu { position: relative; display: inline-flex; }
+.email-menu__trigger { display: inline-flex; align-items: center; justify-content: center; min-width: 52px; min-height: 52px; padding: 0; border: 0; background: transparent; color: inherit; }
+.email-menu__trigger .social-icon { width: 30px; height: 30px; }
+.email-menu__dropdown { position: absolute; z-index: 40; top: 58px; right: 0; display: grid; min-width: 168px; padding: 6px; border: 1px solid #3e241b; border-radius: 3px; background: repeating-linear-gradient(0deg,#68412d 0 4px,#7c4f34 4px 7px,#583527 7px 11px); box-shadow: 3px 4px 0 #2c1912, 0 16px 32px #24150fcc; }
+.email-menu__dropdown a, .email-menu__dropdown button { padding: 11px 12px; border: 0; background: transparent; color: #fff0d2; text-align: left; white-space: nowrap; }
+.email-menu__dropdown a:hover, .email-menu__dropdown button:hover { background: #b77b5066; }
+.credentials__tab { min-height: 58px; padding: 15px 25px; font-size: 16px; }
+.motion-control { min-height: 50px; gap: 8px; padding: 11px 16px; font-size: 12px; }
+.credentials__list a, .credentials__list button, .credentials__list .credentials__logo { min-height: 104px; }
+.credentials__list li:nth-child(3n) a, .credentials__list li:nth-child(3n) .credentials__logo { border-radius: 4px 18px 5px 15px; transform: rotate(-.35deg); }
+.credentials__list li:nth-child(3n + 1) a, .credentials__list li:nth-child(3n + 1) .credentials__logo { border-radius: 16px 4px 14px 6px; transform: rotate(.3deg); }
+@media (max-width: 900px) {
+  .credentials { left: 20px; right: auto; bottom: 88px; }
+  .credentials__tab { min-height: 54px; padding: 13px 21px; font-size: 15px; }
+  .credentials__list a, .credentials__list button, .credentials__list .credentials__logo { min-height: 78px; transform: none !important; }
+  .motion-control { right: 20px; bottom: 20px; }
+  .email-menu__dropdown { top: auto; bottom: 58px; right: -12px; }
+}

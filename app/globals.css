@@ -387,6 +387,7 @@ html.lenis, html.lenis body { height: auto; }
 .email-menu__trigger .social-icon { width: 30px; height: 30px; }
 .email-menu__dropdown { position: absolute; z-index: 40; top: 58px; right: 0; display: grid; min-width: 168px; padding: 6px; border: 1px solid #ffffff2e; border-radius: 12px; background: #1e2631f5; box-shadow: 0 16px 36px #101522b8; backdrop-filter: blur(14px); }
 .email-menu__dropdown a, .email-menu__dropdown button { padding: 11px 12px; border: 0; background: transparent; color: var(--ink); text-align: left; white-space: nowrap; }
+.email-menu__dropdown button { text-align: center; }
 .email-menu__dropdown a:hover, .email-menu__dropdown button:hover { background: #ffffff12; }
 .credentials__tooltip { right: auto; width: 290px; padding: 20px; }
 .credentials__tooltip strong { margin: 8px 0; }

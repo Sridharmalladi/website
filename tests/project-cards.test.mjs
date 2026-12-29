@@ -68,6 +68,18 @@ test("Experiment Verdict links to the hosted interactive demo", () => {
   assert.match(card, />Demo</);
 });
 
+test("ATS links to its public source and reports the measured shortlist result", () => {
+  const titleIndex = html.indexOf(">ATS<");
+  assert.notEqual(titleIndex, -1, "ATS card should be present");
+  const articleStart = html.lastIndexOf("<article", titleIndex);
+  const articleEnd = html.indexOf("</article>", titleIndex);
+  const card = html.slice(articleStart, articleEnd + "</article>".length);
+  assert.match(card, /href="https:\/\/github\.com\/Sridharmalladi\/ats"/);
+  assert.match(card, /10,003-resume run/);
+  assert.match(card, /ranking checks kept a known target #1 from 10 to 20,000 records/);
+  assert.match(card, /src="\/shots\/ats\.svg"/);
+});
+
 test("HungerHeal does not advertise a sleeping deployment as live", () => {
   const titleIndex = html.indexOf(">HungerHeal<");
   assert.notEqual(titleIndex, -1, "HungerHeal card should be present");

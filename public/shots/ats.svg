@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="450" viewBox="0 0 720 450" role="img" aria-labelledby="title description">
+  <title id="title">ATS candidate search</title>
+  <desc id="description">Illustration of a dark resume search workspace with job criteria and three evidence-backed candidates.</desc>
+  <rect width="720" height="450" fill="#0d171e"/>
+  <rect width="144" height="450" fill="#101d26"/>
+  <path d="M144 0v450M144 52h576M424 52v398" stroke="#2b404b"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <g transform="translate(19 18)">
+      <rect x="0" y="12" width="7" height="13" rx="2" fill="#59a99f"/>
+      <rect x="10" y="5" width="7" height="20" rx="2" fill="#72c2af"/>
+      <rect x="20" width="7" height="25" rx="2" fill="#9ce1c9"/>
+      <text x="39" y="22" fill="#f0f7f4" font-size="21" font-weight="700">ATS</text>
+    </g>
+    <rect x="10" y="90" width="124" height="36" rx="6" fill="#203b45"/>
+    <rect x="10" y="90" width="3" height="36" rx="1" fill="#8bd8c3"/>
+    <text x="29" y="113" fill="#d9f9ee" font-size="13" font-weight="700">Search</text>
+    <text x="29" y="158" fill="#8ba7af" font-size="13">Resume library</text>
+    <text x="29" y="198" fill="#8ba7af" font-size="13">AI settings</text>
+    <circle cx="25" cy="412" r="4" fill="#8bd8c3"/>
+    <text x="37" y="416" fill="#b7d4cc" font-size="10">Local processing</text>
+
+    <text x="170" y="32" fill="#abc5c7" font-size="11">Workspace / Search</text>
+    <rect x="616" y="14" width="83" height="24" rx="12" fill="#21433e" stroke="#386255"/>
+    <text x="658" y="30" text-anchor="middle" fill="#afe6cd" font-size="10" font-weight="700">Local AI</text>
+
+    <text x="166" y="90" fill="#eef5f2" font-size="23" font-weight="700">Find candidates.</text>
+    <text x="166" y="110" fill="#93aeb5" font-size="10">Describe the role and set what matters.</text>
+    <text x="166" y="143" fill="#c9dddc" font-size="10" font-weight="700">Role title</text>
+    <rect x="166" y="153" width="238" height="35" rx="6" fill="#10222b" stroke="#36505a"/>
+    <text x="178" y="175" fill="#dceee9" font-size="12">Senior healthcare data analyst</text>
+    <text x="166" y="213" fill="#c9dddc" font-size="10" font-weight="700">Job description</text>
+    <rect x="166" y="223" width="238" height="73" rx="6" fill="#10222b" stroke="#36505a"/>
+    <text x="178" y="245" fill="#b0c8c8" font-size="10">Python and SQL for clinical data.</text>
+    <text x="178" y="262" fill="#b0c8c8" font-size="10">Tableau dashboards, pipelines,</text>
+    <text x="178" y="279" fill="#b0c8c8" font-size="10">and stakeholder communication.</text>
+    <text x="166" y="326" fill="#e7f1ed" font-size="13" font-weight="700">Selection criteria</text>
+    <rect x="166" y="340" width="53" height="23" rx="11" fill="#274a42"/>
+    <text x="192" y="355" text-anchor="middle" fill="#b9e2cd" font-size="10">Python</text>
+    <rect x="225" y="340" width="40" height="23" rx="11" fill="#274a42"/>
+    <text x="245" y="355" text-anchor="middle" fill="#b9e2cd" font-size="10">SQL</text>
+    <rect x="271" y="340" width="52" height="23" rx="11" fill="#274a42"/>
+    <text x="297" y="355" text-anchor="middle" fill="#b9e2cd" font-size="10">Tableau</text>
+    <rect x="166" y="387" width="238" height="39" rx="6" fill="#8bd8c3"/>
+    <text x="285" y="411" text-anchor="middle" fill="#10302a" font-size="12" font-weight="700">Find candidates →</text>
+
+    <rect x="425" y="53" width="295" height="397" fill="#111e27"/>
+    <text x="447" y="91" fill="#eef5f2" font-size="20" font-weight="700">Shortlist</text>
+    <text x="447" y="110" fill="#90abb2" font-size="10">10,003 resumes ready · evidence shown</text>
+    <path d="M447 124h252" stroke="#2b414b"/>
+    <rect x="447" y="140" width="252" height="78" rx="7" fill="#192b35" stroke="#36525a"/>
+    <text x="461" y="164" fill="#79a5a5" font-size="12" font-weight="700">01</text>
+    <text x="491" y="164" fill="#edf6f1" font-size="13" font-weight="700">Avery Chen</text>
+    <text x="685" y="164" text-anchor="end" fill="#9de5cb" font-size="13" font-weight="700">100</text>
+    <text x="491" y="184" fill="#a9c0c1" font-size="10">Python · SQL · healthcare analytics</text>
+    <rect x="491" y="193" width="95" height="15" rx="3" fill="#264a43"/>
+    <text x="539" y="204" text-anchor="middle" fill="#bee6ce" font-size="8">5/5 criteria found</text>
+    <rect x="447" y="228" width="252" height="78" rx="7" fill="#192b35" stroke="#36525a"/>
+    <text x="461" y="252" fill="#79a5a5" font-size="12" font-weight="700">02</text>
+    <text x="491" y="252" fill="#edf6f1" font-size="13" font-weight="700">Riley Rivera</text>
+    <text x="685" y="252" text-anchor="end" fill="#9de5cb" font-size="13" font-weight="700">99.5</text>
+    <text x="491" y="272" fill="#a9c0c1" font-size="10">Clinical data pipelines · dashboards</text>
+    <rect x="491" y="281" width="95" height="15" rx="3" fill="#264a43"/>
+    <text x="539" y="292" text-anchor="middle" fill="#bee6ce" font-size="8">5/5 criteria found</text>
+    <rect x="447" y="316" width="252" height="78" rx="7" fill="#192b35" stroke="#36525a"/>
+    <text x="461" y="340" fill="#79a5a5" font-size="12" font-weight="700">03</text>
+    <text x="491" y="340" fill="#edf6f1" font-size="13" font-weight="700">Morgan Patel</text>
+    <text x="685" y="340" text-anchor="end" fill="#9de5cb" font-size="13" font-weight="700">99.1</text>
+    <text x="491" y="360" fill="#a9c0c1" font-size="10">Tableau · Python · SQL · 7 years</text>
+    <rect x="491" y="369" width="95" height="15" rx="3" fill="#264a43"/>
+    <text x="539" y="380" text-anchor="middle" fill="#bee6ce" font-size="8">5/5 criteria found</text>
+    <path d="M447 412h252" stroke="#2b414b"/>
+    <text x="447" y="431" fill="#e8bf78" font-size="10">Worth reviewing</text>
+    <text x="699" y="431" text-anchor="end" fill="#90abb2" font-size="10">Separate review group</text>
+  </g>
+</svg>

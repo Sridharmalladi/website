@@ -41,6 +41,18 @@ export const site = {
       tags: ["GenAI", "Evaluation"],
       linkLabel: "View source",
     },
+    {
+      id: "ats",
+      teaser: "Find the strongest resumes, with evidence.",
+      name: "ATS",
+      summary: "BM25 and vector retrieval, RRF, reranking, and weighted criteria. Three planted matches ranked 1–3 in a 10,003-resume run; ranking checks kept a known target #1 from 10 to 20,000 records.",
+      href: "https://github.com/Sridharmalladi/ats",
+      shot: "/shots/ats.svg",
+      alt: "Illustration of the ATS dark interface with job criteria and three ranked candidates",
+      featured: false,
+      tags: ["Search", "Ranking"],
+      linkLabel: "View source",
+    },
 
     {
       id: "readhelp",

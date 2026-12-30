@@ -417,3 +417,53 @@ html.lenis, html.lenis body { height: auto; }
   .motion-control { right: 20px; bottom: 20px; }
   .email-menu__dropdown { top: auto; bottom: 58px; }
 }
+
+/* Mobile-only experience: utility controls rest in the hero, certifications open as a sheet, and nothing floats over the work. */
+.credentials__backdrop, .credentials__close { display: none; }
+.credentials__panel-head { display: contents; }
+@media (max-width: 900px) {
+  .credentials { position: absolute; top: 102px; left: auto; right: 24px; bottom: auto; width: auto; z-index: 20; }
+  .credentials__tab { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 9px 16px; border-radius: 30px; border: 1px solid #c4b4d680; background: #202731f5; box-shadow: 0 8px 24px #10152260; font-size: 13px; line-height: 1.2; white-space: nowrap; transition: opacity .15s ease; }
+  .motion-control { position: absolute; top: 102px; left: 24px; right: auto; bottom: auto; min-height: 44px; padding: 9px 14px; gap: 6px; border-radius: 30px; background: #202731f5; box-shadow: 0 8px 24px #10152260; font-size: 12px; line-height: 1.2; z-index: 20; transition: opacity .15s ease; }
+  .motion-control svg { width: 13px; height: 13px; }
+  .introduction { padding-top: max(12vh, 74px); }
+  body:has(.email-menu__dropdown) .motion-control,
+  body:has(.email-menu__dropdown) .credentials__tab { opacity: 0; pointer-events: none; }
+
+  .credentials[data-open="true"] .credentials__backdrop { display: block; position: fixed; inset: 0; z-index: 41; background: #080c1699; backdrop-filter: blur(4px); touch-action: none; }
+  .credentials__panel { position: fixed; top: auto; left: 50%; right: auto; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: min(520px, calc(100vw - 24px)); max-height: min(80svh, 720px); padding: 0 16px calc(22px + env(safe-area-inset-bottom, 0px)); border-radius: 24px; border: 1px solid #e1d8e338; background: #1e2631; box-shadow: 0 -18px 60px #080c1680; touch-action: pan-y; z-index: 42; }
+  .credentials__panel::-webkit-scrollbar { width: 6px; }
+  .credentials__panel::-webkit-scrollbar-thumb { background: #c4b4d666; border-radius: 30px; }
+  .credentials__panel-head { display: block; position: sticky; top: 0; margin: 0 -16px 14px; padding: 18px 16px 12px; border-radius: 23px 23px 0 0; background: #1e2631; z-index: 3; }
+  .credentials__close { display: inline-flex; position: absolute; top: 12px; right: 12px; align-items: center; justify-content: center; width: 40px; height: 40px; margin: 0; padding: 0; border: 1px solid #ffffff3d; border-radius: 50%; background: #131a23; box-shadow: 0 4px 14px #080c1666; color: var(--ink); z-index: 2; }
+  .credentials__close svg { width: 17px; height: 17px; }
+  .credentials__panel h2 { padding-right: 48px; margin-bottom: 4px; font-size: 24px; text-align: left; }
+  .credentials__hint { margin-bottom: 0; }
+  .credentials__list { gap: 16px; }
+
+  .email-menu__dropdown { top: 58px; bottom: auto; left: auto; right: -6px; transform: none; }
+
+  .work { padding-inline: 0; }
+  .project-row .project-row__toggle { min-height: 44px; padding-block: 4px; }
+  .project-row .project-row__actions .project-row__cta { min-height: 44px; }
+  .project-index[data-selected="true"] .project-row { align-items: stretch; gap: 8px; }
+  .project-index[data-selected="true"] .project-row__heading { padding: 0; }
+  .project-index[data-selected="true"] .project-row__actions { margin-top: 0; }
+  .project-showcase__header .project-row__close { width: 44px; height: 44px; padding: 0; }
+}
+@media (max-width: 760px) {
+  .masthead { min-height: 88px; }
+  .credentials { top: 98px; }
+  .motion-control { top: 98px; }
+}
+@media (max-width: 600px) {
+  .introduction { padding-top: max(13vh, 72px); }
+}
+@media (max-width: 360px) {
+  .masthead { grid-template-columns: 1fr auto; }
+  .masthead nav { grid-column: auto; }
+  .wordmark { font-size: 13px; gap: 4px; }
+  .wordmark__portrait { width: 30px; height: 30px; }
+  .masthead nav a { min-width: 38px; }
+  .email-menu__trigger { min-width: 44px; min-height: 44px; }
+}

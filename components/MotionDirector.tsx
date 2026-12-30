@@ -23,6 +23,11 @@ export default function MotionDirector() {
         lenis.scrollTo(request.detail, { duration: .85, force: true });
       };
       window.addEventListener("portfolio:scroll-to-project", scrollToProject);
+      const lockScroll = (event: Event) => {
+        if ((event as CustomEvent<boolean>).detail) lenis.stop();
+        else lenis.start();
+      };
+      window.addEventListener("portfolio:scroll-lock", lockScroll);
 
       const refresh = () => ScrollTrigger.refresh();
       void document.fonts.ready.then(refresh);
@@ -31,6 +36,7 @@ export default function MotionDirector() {
         window.removeEventListener("portfolio:layout", refresh);
         gsap.ticker.remove(tick);
         window.removeEventListener("portfolio:scroll-to-project", scrollToProject);
+        window.removeEventListener("portfolio:scroll-lock", lockScroll);
         lenis.destroy();
       };
     });

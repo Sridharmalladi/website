@@ -52,13 +52,27 @@ export default function Credentials() {
     document.addEventListener("pointerdown", closeOnOutsideClick);
     return () => document.removeEventListener("pointerdown", closeOnOutsideClick);
   }, []);
+  useEffect(() => {
+    if (!open || !window.matchMedia("(max-width: 900px)").matches) return;
+    window.dispatchEvent(new CustomEvent("portfolio:scroll-lock", { detail: true }));
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      window.dispatchEvent(new CustomEvent("portfolio:scroll-lock", { detail: false }));
+      document.documentElement.style.overflow = "";
+    };
+  }, [open]);
+  const close = () => { setOpen(false); setSelected(null); toggle.current?.focus(); };
   return <aside ref={root} className="credentials" aria-label="Certifications" data-open={open} onKeyDown={event => {
     if (event.key === "Escape") { setOpen(false); setSelected(null); toggle.current?.focus(); }
   }}>
+    <div className="credentials__backdrop" aria-hidden="true" onClick={() => { setOpen(false); setSelected(null); }} />
     <button ref={toggle} className="credentials__tab" type="button" aria-expanded={open} aria-controls="credential-list" onClick={() => setOpen(!open)}>{open ? "Close certifications ×" : "Certifications"}</button>
     <div ref={panel} className="credentials__panel" id="credential-list" data-lenis-prevent onScroll={() => setSelected(null)}>
-      <h2>Certifications</h2>
-      <p className="credentials__hint">Learning, put into practice.</p>
+      <div className="credentials__panel-head">
+        <button className="credentials__close" type="button" aria-label="Close certifications" onClick={close}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg></button>
+        <h2>Certifications</h2>
+        <p className="credentials__hint">Learning, put into practice.</p>
+      </div>
       <ul className="credentials__list">
         {orderedCredentials.map(item => <li key={item.id} data-status={item.status} data-issuer={item.issuer} onMouseEnter={event => showPreview(item.id, event.currentTarget)} onFocus={event => showPreview(item.id, event.currentTarget)} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setSelected(null); }}>
           {item.href ? <a href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`${item.name}, ${item.kind}, opens in a new tab`} aria-describedby={`credential-${item.id}`}><Image src={`/logos/${item.issuer}.svg`} width={40} height={40} alt="" /><span className="credentials__mobile-name">{item.name}</span></a> : <span className="credentials__logo" aria-describedby={`credential-${item.id}`}><Image src={`/logos/${item.issuer}.svg`} width={40} height={40} alt="" /><span className="credentials__mobile-name">{item.name}</span></span>}
